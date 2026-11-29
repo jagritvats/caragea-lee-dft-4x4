@@ -1,21 +1,24 @@
 /-
   CarageaLeeNonSidon.lean — Algebraic identities and the N=110 anisotropic form
-  used in the companion note on non-Sidon 4x4 principal minors (companion/paper.tex).
+  of paper.tex (Theorem 7.5(1)). Sections 2-3 below check 4x4 determinant identities for
+  3-term-progression and antipodal 4-sets that are not needed in paper.tex (all 4x4
+  principal minors are handled by its Theorem 4.2); they are kept for reference.
 
   Contains:
     1. Self-contained commutative ring (`CommRing R`) and a verified 3-variable
        polynomial normalizer (`Poly3`) with soundness proof over EVERY commutative ring `R`.
-    2. **Theorem 1 / Proposition 2.3 (3-Term AP `4×4` Principal Minor) over ANY `CommRing R`:**
+    2. **3-Term AP `4×4` Principal Minor (not used in paper.tex) over ANY `CommRing R`:**
          - Exact `4×4` determinant expansion `det4(F_N[{0,a,2a,c}]) = A(w) * v + B(u, w)`,
          - Exact cleared-denominator polynomial identity:
              `B(u,w)*B_rev(u,w) - A(w)*A_rev(u,w) = -(u-1)^2 (u-w)^4 (u-w^2)^2 (w-1)^2`,
          - Exact unit-modulus identity (modulo `u * ub = 1`, `w * wb = 1`):
              `B(u,w)*B(ub,wb) - A(w)*A(wb) = |u-1|^2 * |u-w|^4 * |u-w^2|^2 * |w-1|^2`,
          - Exact boundary vanishing identities `B(w^k, w) + w^(k^2) * A(w) = 0` for `k = 0, 1, 2`.
-    3. **Proposition 2.5 (Antipodal Pair `S = {0, m, a, b}`) over ANY `CommRing R`:**
+    3. **Antipodal Pair `S = {0, m, a, b}` (not used in paper.tex; the even-even case is the
+       instance r = 1, s = 2 of Theorem 5.1(2) of paper.tex) over ANY `CommRing R`:**
          - Even-even case: `det4 = -2 * det3(F_{2m}[{0, a, b}])`,
          - Even-odd case: `det4 = 2 * ((u - 1) * (v - 1) + (t - 1)^2)`.
-    4. **Theorem 5.1 (`N = 110` Anisotropic Quadratic Form over `F_11`):**
+    4. **paper.tex Theorem 7.5(1) (`N = 110` Anisotropic Quadratic Form over `F_11`):**
          - Exact verification that `w = 2` is a primitive 10th root of unity mod `11`,
          - Exact verification that `v = (6, 4, 1)` lies in `ker(F_10(2)[B_3, B_3] mod 11)`,
          - Exact expansion `Q_{B_3}(0, x, y) ≡ 10x^2 + 9xy + 6y^2 (mod 11)` with `disc ≡ 6 (mod 11)`
@@ -489,7 +492,7 @@ theorem evalPoly3_det4 (x y z : R)
          (evalPoly3 x y z a30) (evalPoly3 x y z a31) (evalPoly3 x y z a32) (evalPoly3 x y z a33) := by
   simp [p3Det4, det4, evalPoly3_add, evalPoly3_sub, evalPoly3_mul, evalPoly3_det3]
 
-/-! ## 2. Theorem 1 (Proposition 2.3): 3-Term AP Exact Identities Over Any `CommRing R` -/
+/-! ## 2. 3-Term AP Exact Identities Over Any `CommRing R` (not used in paper.tex) -/
 
 /-- `A(w) = w (w - 1)^3 (w + 1)`. -/
 def polyA (w : R) : R :=
@@ -594,7 +597,7 @@ theorem thm1_det_expansion (u w v : R) :
              evalPoly3_X, evalPoly3_Y, evalPoly3_Z, evalPoly3_const, r_int_one, eval_pA, eval_pB] at h
   exact h
 
-/-- **Theorem 1 Cleared-Denominator Polynomial Identity (Every `CommRing R`):**
+/-- **3-Term AP Cleared-Denominator Polynomial Identity (Every `CommRing R`):**
     `B(u, w) * B_rev(u, w) - A(w) * A_rev(u, w) = -(u-1)^2 (u-w)^4 (u-w^2)^2 (w-1)^2`. -/
 theorem thm1_poly_identity (u w : R) :
     rSub (rMul (polyB u w) (polyB_rev u w)) (rMul (polyA w) (polyA_rev u w)) =
@@ -778,7 +781,7 @@ theorem polyB_rev_eq_unit {u ub w wb : R} (hu : rMul u ub = rOne) (hw : rMul w w
     rw [hprod4, huu, hww]
   rw [r_add_mul, r_sub_mul, r_add_mul, r_sub_mul, T1, T2, T3, T4, T5]
 
-/-- **Theorem 1 Unit-Modulus Identity (Every `CommRing R` with `u*ub = 1`, `w*wb = 1`):**
+/-- **3-Term AP Unit-Modulus Identity (Every `CommRing R` with `u*ub = 1`, `w*wb = 1`):**
     `|B|^2 - |A|^2 = |u - 1|^2 * |u - w|^4 * |u - w^2|^2 * |w - 1|^2`. -/
 theorem thm1_unit_modulus_identity (u ub w wb : R)
     (hu : rMul u ub = rOne) (hw : rMul w wb = rOne) :
@@ -856,7 +859,7 @@ private theorem pBoundary0_check : p3Add (pB_at (p3Const 1)) pA = p3Zero := by d
 private theorem pBoundary1_check : p3Add (pB_at p3Y) (p3Mul p3Y pA) = p3Zero := by decide
 private theorem pBoundary2_check : p3Add (pB_at (p3Pow p3Y 2)) (p3Mul (p3Pow p3Y 4) pA) = p3Zero := by decide
 
-/-- **Theorem 1 Boundary Vanishing (`k = 0, 1, 2`, Every `CommRing R`):**
+/-- **3-Term AP Boundary Vanishing (`k = 0, 1, 2`, Every `CommRing R`):**
     `B(1, w) + A(w) = 0`, `B(w, w) + w * A(w) = 0`, `B(w^2, w) + w^4 * A(w) = 0`. -/
 theorem thm1_boundary_vanishing (w : R) :
     rAdd (polyB rOne w) (polyA w) = rZero ∧
@@ -876,7 +879,7 @@ theorem thm1_boundary_vanishing (w : R) :
                evalPoly3_neg, evalPoly3_pow, evalPoly3_Y, evalPoly3_const, r_int_one, eval_pA] at h
     exact h
 
-/-! ## 3. Proposition 2.5 (Antipodal Pair `S = {0, m, a, b}`) Over Any `CommRing R` -/
+/-! ## 3. Antipodal Pair `S = {0, m, a, b}` Over Any `CommRing R` (not used in paper.tex) -/
 
 private def pAntipodalEven : Poly3 :=
   p3Det4
@@ -907,7 +910,7 @@ private def pAntipodalMixedRHS : Poly3 :=
 private theorem pAntipodalEven_check : pAntipodalEven = pAntipodalEvenRHS := by decide
 private theorem pAntipodalMixed_check : pAntipodalMixed = pAntipodalMixedRHS := by decide
 
-/-- **Proposition 2.5 (Antipodal Pair, Both-Even Case, Every `CommRing R`):**
+/-- **Antipodal Pair (Both-Even Case, Every `CommRing R`):**
     `det F_{2m}[{0, m, a, b}] = -2 * det F_{2m}[{0, a, b}]`. -/
 theorem prop25_antipodal_even_even (u v t : R) :
     det4
@@ -922,7 +925,7 @@ theorem prop25_antipodal_even_even (u v t : R) :
              evalPoly3_const, r_int_one, r_int_neg_one] at h
   exact h
 
-/-- **Proposition 2.5 (Antipodal Pair, Even-Odd Case, Every `CommRing R`):**
+/-- **Antipodal Pair (Even-Odd Case, Every `CommRing R`):**
     `det F_{2m}[{0, m, a, b}] = 2 * ((u - 1) * (v - 1) + (t - 1)^2)`. -/
 theorem prop25_antipodal_even_odd (u v t : R) :
     det4
@@ -955,7 +958,7 @@ instance : CommRing Int where
   one_mul := Int.one_mul
   mul_add := Int.mul_add
 
-/-! ## 4. Theorem 5.1: `N = 110` Second-Order Anisotropic Quadratic Form over `F_11` -/
+/-! ## 4. paper.tex Theorem 7.5(1): `N = 110` Second-Order Anisotropic Quadratic Form over `F_11` -/
 
 /-- The `B_3 = {0, 1, 3}` quadratic form `Q_{B_3}(0, x, y) = 10 x^2 + 9 x y + 6 y^2`. -/
 def Q_B3 (x y : Int) : Int :=
@@ -1014,7 +1017,7 @@ theorem Q_B3_full_zero_shift (x y : Int) :
           1 * 1 * 6 * y * 0 + 8 * 1 * 4 * y * x + 512 * 1 * 1 * y * y) % 11 = _
   rw [hdiff, Int.add_mul_emod_self_left]
 
-/-- **Theorem 5.1 (`N = 110` Anisotropic Form over `F_11`, Kernel `decide`):**
+/-- **paper.tex Theorem 7.5(1) (`N = 110` Anisotropic Form over `F_11`, Kernel `decide`):**
     `10 x^2 + 9 x y + 6 y^2 ≡ 0 (mod 11) ↔ x = 0 ∧ y = 0` for all `x, y : Fin 11`. -/
 theorem n110_anisotropic_fin11 :
     ∀ x y : Fin 11,
@@ -1028,7 +1031,7 @@ private theorem term_mod11 (c a b : Int) :
       Int.mul_emod (c * (a % 11)) (b % 11) 11, Int.mul_emod c (a % 11) 11,
       Int.emod_emod, Int.emod_emod]
 
-/-- **Theorem 5.1 (`N = 110` Anisotropic Form over ALL `Int`):**
+/-- **paper.tex Theorem 7.5(1) (`N = 110` Anisotropic Form over ALL `Int`):**
     `Q_{B_3}(x, y) = 10 x^2 + 9 x y + 6 y^2 ≡ 0 (mod 11) ↔ x ≡ 0 (mod 11) ∧ y ≡ 0 (mod 11)`. -/
 theorem n110_anisotropic_int (x y : Int) :
     Q_B3 x y % 11 = 0 ↔ (x % 11 = 0 ∧ y % 11 = 0) := by

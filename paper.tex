@@ -53,7 +53,7 @@ Let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier tr
     \item \emph{A content bound:} in the normal integral basis $\{\zeta_m^j : j\in(\ZZ/m\ZZ)^\times\}$ of $\ZZ[\zeta_m]$ ($m$ square-free) the coordinates of $\zeta_m^e$ are given by a closed M\"obius formula, and Hadamard's inequality shows that a prime $p$ dividing the content of a nonzero $k\times k$ minor satisfies $p\le k^{k/2}$, i.e.\ $p\le 13$ for $k=4$.
     \item \emph{A finite certificate:} the remaining cases reduce to divisors of $2310=2\cdot 3\cdot 5\cdot 7\cdot 11$, where an exact integer computation (\texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}, under one second) shows that, for each $p\in\{5,7,11,13\}$, $p$ divides no content $c_m(\Delta_m(T))$ with $m\mid\prod_{q<p}q$ and $3\le|T|\le4$; the content spectra were cross-checked by an independent cyclotomic reduction.
 \end{enumerate}
-As further applications we obtain $5\times 5$ results (every $5$-subset with a fiber collision modulo $N/p$, $p$ the largest prime factor of $N$, and $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$ for $25$ explicit base moduli $m$), an antipodal block factorization in even orders giving infinite families of nonvanishing minors of orders $5$ to $8$, and, by exhaustive finite-field search combined with the lifting theorem, $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$ and $\mathcal{P}_{\le 14}(165)$, together with explicit first-order lifting obstructions at $N=105$ and $N=210$.
+As further applications we obtain $5\times 5$ results (every $5$-subset with a fiber collision modulo $N/p$, $p$ the largest prime factor of $N$, and $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$ for $25$ explicit base moduli $m$), an antipodal block factorization in even orders giving infinite families of nonvanishing minors of orders $5$ to $8$, and, by exhaustive finite-field search combined with the lifting theorem, $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$ and $\mathcal{P}_{\le 14}(165)$, together with explicit first-order lifting obstructions at $N=105$ and $N=210$. In the same way (the lifting theorem at one prime ideal, with its hypothesis checked by exhaustive exact finite-field computation) we prove $\mathcal{P}(N)$ for the four-prime orders $N=1590$ and $N=3{,}000{,}002{,}430$ and for $N\in\{253,286,323,391,437\}$, show that $p=53$ is the least prime $p\ge 7$ for which first-order lifting from $\FF_{30}$ to $\FF_{30p}$ succeeds, and describe the second-order $\PP$-adic expansion at the undecided order $N=110$.
 \end{abstract}
 
 \maketitle
@@ -75,8 +75,8 @@ For $1\le K\le N$, let $\mathcal{P}_{\le K}(N)$ denote the statement that $\det\
 
 Over 2024--2026, progress on the Caragea--Lee conjecture has proceeded along two main tracks:
 \begin{itemize}
-    \item \emph{Fixed minor sizes across all square-free $N$:} Caragea and Lee \cite{CarageaLee2024} proved $\mathcal{P}_{\le 3}(N)$ (and by Jacobi complementarity, nonvanishing of all $(N-2)\times(N-2)$ and $(N-3)\times(N-3)$ principal minors) for every square-free $N\ge 4$. In the companion note \cite{VatsCompanion2026} we showed that all \emph{non-Sidon} $4\times 4$ principal minors ($|S+S|\le 9$: sets containing a $3$-term arithmetic progression, additive quadruples, or antipodal pairs) are nonzero for every square-free $N\ge 5$, reducing the $4\times 4$ problem to Sidon $4$-sets ($|S+S|=10$). The general $4\times 4$ statement $\mathcal{P}_{\le 4}(N)$ remained open.
-    \item \emph{Finite-characteristic prime-ideal lifting for specific families $N=mp$:} Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ \cite[Thm.~1.4]{CLMP2025}, establishing $\mathcal{P}(N)$ for $N\in\{2p,3p,5p,6p,7p\}$ \cite[Thm.~1.3]{CLMP2025} and, by iterating the lifting, infinite families with any number of prime factors \cite[Thm.~1.5]{CLMP2025}. Gu, Zhou, and Wang \cite{GZW2026} proved $\mathcal{P}(70)$ and $\mathcal{P}(143)$; Wang and Zhang \cite{WangZhang2026} introduced local prime-ideal charts and a flag-selective form of the lifting to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$; and the companion note \cite{VatsCompanion2026} computed the Galois-splitting index $s(m,p) = [G:\langle G^2,-1,p\rangle]$ with $G=(\ZZ/m\ZZ)^\times$ (the number of symmetry-inequivalent prime ideals above $p$), established $\mathcal{P}(11p)$, $\mathcal{P}(13p)$, $\mathcal{P}(14p)$, $\mathcal{P}(15p)$ outside small explicit sets of exceptional primes, and gave explicit $4$-prime orders ($N=1590$ and $3{,}000{,}002{,}430$); \cite[Thm.~1.5]{CLMP2025} gives $4$-prime families only beyond astronomically large bounds.
+    \item \emph{Fixed minor sizes across all square-free $N$:} Caragea and Lee \cite{CarageaLee2024} proved $\mathcal{P}_{\le 3}(N)$ (and by Jacobi complementarity, nonvanishing of all $(N-2)\times(N-2)$ and $(N-3)\times(N-3)$ principal minors) for every square-free $N\ge 4$. The general $4\times 4$ statement $\mathcal{P}_{\le 4}(N)$ remained open.
+    \item \emph{Specific orders $N$:} Zhou \cite{Zhou2025} established $\mathcal{P}(pq)$ for primes $p,q$ when $q$ is sufficiently large and generates $(\ZZ/p\ZZ)^\times$, together with permuted variants over $\ZZ_2^k\times \ZZ_q$ ($k\in\{1,2,3\}$). Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ \cite[Thm.~1.4]{CLMP2025}, establishing $\mathcal{P}(N)$ for $N\in\{2p,3p,5p,6p,7p\}$ \cite[Thm.~1.3]{CLMP2025} and, by iterating the lifting, infinite families with any number of prime factors under growth conditions on the primes \cite[Thm.~1.5]{CLMP2025}; for four prime factors these conditions require an astronomically large largest prime (for instance $N=2\cdot 3\cdot 29\cdot p_4$ for every prime $p_4>87^{2436}$; this instance is our evaluation of the bound in \cite[Thm.~1.5]{CLMP2025}). Gu, Zhou, and Wang \cite{GZW2026} proved $\mathcal{P}(70)$ and $\mathcal{P}(143)$ by exact arithmetic over extension fields, and Wang and Zhang \cite{WangZhang2026} introduced local prime-ideal charts and a flag-selective form of the lifting to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$, leaving $N=110$ undecided and exhibiting a first-order (base-$10$) obstruction there \cite[Prop.~6.2, \S7.2]{WangZhang2026}.
 \end{itemize}
 
 \subsection*{Relation to Wang--Zhang and what is new}
@@ -105,6 +105,7 @@ The contribution of this paper is the observation that, for minors of order at m
         \item[(c)] Whenever $\mathcal{P}_{\le 5}(m)$ holds, $\mathcal{P}_{\le 5}(mp)$ holds for all primes $p\ge 59$ with $p\nmid m$; an exact content computation gives $\mathcal{P}_{\le 5}(mp)$ and $\mathcal{P}_{\ge mp-5}(mp)$ for \emph{all} primes $p\nmid m$ for the $25$ square-free base moduli $m\in\{6,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 17,\allowbreak 19,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 26,\allowbreak 30,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 38,\allowbreak 39,\allowbreak 42,\allowbreak 55,\allowbreak 66,\allowbreak 70,\allowbreak 77,\allowbreak 105,\allowbreak 110\}$.
     \end{enumerate}
     \item \textbf{Theorem~\ref{thm:3prime-orders} (Applications of the lifting theorem by exhaustive search):} $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$, $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$, and explicit singular witnesses showing that every first-order lifting direction fails for $N=105$ and $N=210$.
+    \item \textbf{Section~\ref{sec:specific} (Full principal nonsingularity for specific orders):} further applications of \cite[Thm.~1.4]{CLMP2025} at one prime ideal (Corollary~\ref{cor:single-prime}), with the hypothesis checked by exhaustive exact finite-field computation: $\mathcal{P}(1590)$ and $\mathcal{P}(3{,}000{,}002{,}430)$ for the four-prime orders $1590=2\cdot3\cdot5\cdot53$ and $3{,}000{,}002{,}430=2\cdot3\cdot5\cdot100000081$ (Theorem~\ref{thm:4prime}); the fact that every prime ideal above $p$ fails first-order lifting from $\FF_{30}$ for $7\le p\le 47$ (Theorem~\ref{thm:30p-min}); $\mathcal{P}(N)$ for $N\in\{253,286,323,391,437\}$ (Theorem~\ref{thm:poly-orders}); and a second-order $\PP$-adic analysis at $N=110$ (Theorem~\ref{thm:n110}). No new lifting principle is involved; the content of these results is the computation.
 \end{enumerate}
 
 %======================================================================
@@ -223,6 +224,41 @@ By hypothesis, $\Delta_m(T_0)\notin p\ZZ[\zeta_m]$, so by \eqref{eq:dedekind-int
 \]
 so $\alpha\neq 0$ and $\det\FF_{mp}[I,I] = \pi^E\alpha \neq 0$.
 \end{proof}
+
+\subsection*{Full lifting at one prime ideal}
+For minors of arbitrary order, Lemma~\ref{lem:lift} gives the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025} in the single-prime-ideal form of \cite[Lemma~4.1]{WangZhang2026}. It is used in Sections~\ref{sec:3prime} and~\ref{sec:specific}.
+
+\begin{corollary}[Single-prime-ideal lifting criterion]
+\label{cor:single-prime}
+Let $m\ge 2$ be square-free, let $p\nmid m$ be prime, and let $K\le mp$. If for one prime ideal $\pp\mid p$ of $\OO_m$ every principal minor $\det\FF_m(\omega_\pp)[T,T]$ with $1\le|T|\le\min(K,m)$ is nonzero in $\OO_m/\pp$, then $\mathcal{P}_{\le K}(mp)$ holds. In particular, if $\FF_m(\omega_\pp)$ has no vanishing principal minor, then $\mathcal{P}(mp)$ holds.
+\end{corollary}
+
+\begin{proof}
+Every fiber level $T_r$ of a set $I$ with $|I|\le K$ satisfies $|T_r|\le\min(|I|,m)$, so all factors in \eqref{eq:clmp-mod} are nonzero; hence $\alpha\not\equiv 0\pmod\PP$ and $\det\FF_{mp}[I,I]=\pi^E\alpha\neq 0$ by \eqref{eq:clmp-lift}.
+\end{proof}
+
+The hypothesis of Corollary~\ref{cor:single-prime} depends on $\pp$ only through a few classes. Put $G=(\ZZ/m\ZZ)^\times$, and for a finite field $\Fp$ containing a primitive $m$-th root of unity $\omega$ write $\FF_m(\omega)=(\omega^{ab})_{0\le a,b<m}$.
+
+\begin{lemma}[Symmetries and the splitting index]
+\label{lem:symmetry}
+Let $m\ge 2$ be square-free, let $p\nmid m$ be prime, and let $\omega$ be a primitive $m$-th root of unity in a field of characteristic $p$. Then for every $S\subset\ZZ/m\ZZ$, $t\in\ZZ/m\ZZ$ and $u\in G$:
+\begin{enumerate}
+    \item[(i)] $\det\FF_m(\omega)[S+t,S+t]=0\iff\det\FF_m(\omega)[S,S]=0$, and $\FF_m(\omega)[uS,uS]=\FF_m(\omega^{u^2})[S,S]$;
+    \item[(ii)] $\det\FF_m(\omega)[S,S]=0\iff\det\FF_m(\omega^p)[S,S]=0$;
+    \item[(iii)] $\det\FF_m(\omega^{-1})[S^c,S^c]=m^{|S^c|}\det\FF_m(\omega)[S,S]/\det\FF_m(\omega)$, with $\det\FF_m(\omega)\neq 0$.
+\end{enumerate}
+Consequently, whether $\FF_m(\omega^g)$ ($g\in G$) has a vanishing principal minor depends only on the coset of $g$ modulo $H=\langle G^2,-1,p\rangle$, and the prime ideals $\pp\mid p$ of $\OO_m$ fall into
+\[
+s(m,p) := [G:\langle G^2,-1,p\rangle]
+\]
+classes, within each of which $\FF_m(\omega_\pp)$ either has a vanishing principal minor for every $\pp$ or for none.
+\end{lemma}
+
+\begin{proof}
+(i) Translation multiplies rows and columns by powers of $\omega$, since $\omega^{(a+t)(b+t)}=\omega^{ab}\omega^{ta}\omega^{tb}\omega^{t^2}$; and $\omega^{(ua)(ub)}=(\omega^{u^2})^{ab}$. (ii) The Frobenius $z\mapsto z^p$ is a field automorphism and the minor is an integer polynomial in $\omega$. (iii) Since $\omega$ has exact order $m$ and $p\nmid m$, $\FF_m(\omega)\FF_m(\omega^{-1})=mI_m$ with $m\neq 0$, and Jacobi's complementary minor identity (valid over any field) for the symmetric matrix $\FF_m(\omega)$ gives the formula. By (i)--(iii), the set of $g\in G$ for which $\FF_m(\omega^g)$ is principally nonsingular is a union of cosets of $H$. Finally fix $\pp_0\mid p$; the prime ideals above $p$ are the $\sigma_g(\pp_0)$ ($g\in G$, $\sigma_g:\zeta_m\mapsto\zeta_m^g$), and $\sigma_g$ induces a field isomorphism $\OO_m/\pp_0\to\OO_m/\sigma_g(\pp_0)$ carrying $\omega_{\pp_0}^{g^{-1}}$ (the class of $\zeta_m^{ug^{-1}}$, with $u\equiv p^{-1}$) to $\omega_{\sigma_g(\pp_0)}$. Hence $\FF_m(\omega_{\sigma_g(\pp_0)})$ is principally nonsingular if and only if $\FF_m(\omega_{\pp_0}^{g^{-1}})$ is, which depends only on $g$ modulo $H$.
+\end{proof}
+
+In the computations below, (i) and (iii) reduce the search to subsets $S\ni 0$ with $|S|\le m/2$, up to translations and the scalings $u$ with $u^2\in\langle p\rangle\bmod m$ (which fix $\omega$ up to Frobenius), tested for both $\omega$ and $\omega^{-1}$ unless $-1\in\langle p\rangle$; and it suffices to test one irreducible factor of $\Phi_m(x)\bmod p$ (that is, one prime ideal) from each of the $s(m,p)$ classes.
 
 %======================================================================
 \section{Normal-Basis M\"obius Coordinate Formula and Hadamard Threshold}
@@ -482,7 +518,7 @@ $30$ & $4{,}712$ & $36$ & $\emptyset$ & $0.01\text{s}$ & & & & & \\
 \label{sec:3prime}
 %======================================================================
 
-We apply the lifting criterion to the square-free orders $N\in\{105, 165, 210, 357, 483, 777\}$ (five with three prime factors, and $N=210$ with four). By \emph{first-order lifting} from $N=mp$ we mean deducing $\mathcal{P}(mp)$ (or $\mathcal{P}_{\le K}(mp)$) from the leading term \eqref{eq:clmp-mod} alone, i.e.\ from principal nonsingularity of $\FF_m(\omega_\pp)$ at one prime ideal $\pp\mid p$; an \emph{obstruction} is a singular principal minor of $\FF_m(\omega_\pp)$ for every $\pp\mid p$. The positive results below are applications of the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025}, used at a single prime ideal (Lemma~\ref{lem:lift}; cf.\ \cite[Lemma~4.1]{WangZhang2026}): if every principal minor of $\FF_m(\omega_\pp)$ is nonzero for one prime ideal $\pp\mid p$, then \eqref{eq:clmp-mod} shows $\alpha\not\equiv 0\pmod\PP$ for every $I$, so $\mathcal{P}(mp)$ holds. The hypothesis is verified by exhaustive search over finite fields; no new lifting principle is involved.
+We apply the lifting criterion to the square-free orders $N\in\{105, 165, 210, 357, 483, 777\}$ (five with three prime factors, and $N=210$ with four). By \emph{first-order lifting} from $N=mp$ we mean deducing $\mathcal{P}(mp)$ (or $\mathcal{P}_{\le K}(mp)$) from the leading term \eqref{eq:clmp-mod} alone, i.e.\ from principal nonsingularity of $\FF_m(\omega_\pp)$ at one prime ideal $\pp\mid p$; an \emph{obstruction} is a singular principal minor of $\FF_m(\omega_\pp)$ for every $\pp\mid p$. The positive results below are applications of the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025}, used at a single prime ideal (Corollary~\ref{cor:single-prime}; cf.\ \cite[Lemma~4.1]{WangZhang2026}): if every principal minor of $\FF_m(\omega_\pp)$ is nonzero for one prime ideal $\pp\mid p$, then \eqref{eq:clmp-mod} shows $\alpha\not\equiv 0\pmod\PP$ for every $I$, so $\mathcal{P}(mp)$ holds. The hypothesis is verified by exhaustive search over finite fields, reduced by Lemma~\ref{lem:symmetry}; no new lifting principle is involved.
 
 \begin{theorem}[$\mathcal{P}(N)$ for $N=357, 483, 777$; $\mathcal{P}_{\le 14}(165)$; obstructions for $N=105, 210$]
 \label{thm:3prime-orders}
@@ -512,6 +548,139 @@ We apply the lifting criterion to the square-free orders $N\in\{105, 165, 210, 3
 \end{theorem}
 
 %======================================================================
+\section{Full Principal Nonsingularity for Specific Orders}
+\label{sec:specific}
+%======================================================================
+
+This section collects further applications of the lifting theorem \cite[Thm.~1.4]{CLMP2025} in the single-prime-ideal form of Corollary~\ref{cor:single-prime}, as in Section~\ref{sec:3prime}: for $N=mp$ we exhibit one prime ideal $\pp\mid p$ such that $\FF_m(\omega_\pp)$ has no vanishing principal minor, by an exhaustive exact computation over the residue field $\OO_m/\pp\cong\Fp_p[x]/(f)$, where $f$ is an irreducible factor of $\Phi_m(x)\bmod p$ and $\omega_\pp$ corresponds to a power of $x$. The search space is reduced by Lemma~\ref{lem:symmetry}. Nothing here goes beyond \cite[Thm.~1.4]{CLMP2025}; the results are the outcome of the computations, which are carried out by the programs in \texttt{code/\allowbreak{}specific\_\allowbreak{}orders/} of the repository (Section~\ref{sec:verify}). As in Theorem~\ref{thm:3prime-orders}, $z_0$ and $z_1$ denote the numbers of singular orbits of $\FF_m(\omega)$ and of $\FF_m(\omega^{-1})$.
+
+\subsection*{Four-prime orders \texorpdfstring{$30p$}{30p}}
+We take $m=30$. Since $\FF_{30}$ has $2^{30}-1$ nonempty principal minors, the computation uses the following reductions and checks.
+\begin{itemize}
+    \item \emph{Symmetry group.} By Lemma~\ref{lem:symmetry}, translations and the scalings $u\in(\ZZ/30\ZZ)^\times$ with $u^2\in\langle p\rangle\bmod 30$ preserve singularity. For $p\equiv 1\pmod{30}$ (e.g.\ $p=100000081$) these are $u\in\{1,11,19,29\}$ ($u^2\equiv1$), giving a group of order $120$ with exactly $5{,}148{,}671$ orbits of subsets $S\ni 0$ with $2\le|S|\le 15$. For $p\equiv 7,13,17,23\pmod{30}$ (e.g.\ $p=53$), $\ord_{30}(p)=4$ and $p^2\equiv 19\pmod{30}$, so $u^2\in\{1,19\}\subset\langle p\rangle$ for all $8$ units, giving the full group $\AGL(1,30)$ of order $240$ with exactly $2{,}574{,}541$ orbits. Both counts agree with Burnside's lemma. Since $-1\notin\langle p\rangle$ in both cases, every orbit representative is tested for $\omega$ and for $\omega^{-1}$, which by Lemma~\ref{lem:symmetry}(iii) covers all $2^{30}$ principal minors.
+    \item \emph{Division-free elimination.} Over $\Fp_p[x]/(f)$, row $r$ is replaced by $A_{ii}\cdot(\text{row } r)-A_{ri}\cdot(\text{row } i)$ for a nonzero pivot $A_{ii}$; this preserves singularity and needs no field inversions.
+    \item \emph{Self-checks.} Each program checks (i) irreducibility of $f$ by Rabin's test (when $\deg f>1$); (ii) that $x\bmod f$ has multiplicative order exactly $m$; and (iii) orbit-sum completeness $\sum_{\mathcal{O}}|\mathcal{O}|=\sum_{k=2}^{\lfloor m/2\rfloor}\binom{m}{k}$ ($=614{,}429{,}641$ for $m=30$).
+\end{itemize}
+
+\begin{theorem}[Two four-prime orders]
+\label{thm:4prime}
+$\mathcal{P}(N)$ holds for $N=1590=2\cdot 3\cdot 5\cdot 53$ and for $N=3{,}000{,}002{,}430=2\cdot 3\cdot 5\cdot 100000081$.
+\end{theorem}
+
+\begin{proof}
+For $p=53$, $\ord_{30}(53)=4$ and $s(30,53)=1$; over $\Fp_{53}[x]/(x^4+21x^3+51x^2+33x+1)$ with $\omega=x$, all $2{,}574{,}541$ orbits give $z_0=z_1=0$ (orbit sum $614{,}429{,}641$; \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}small.cpp}). For $p=100000081\equiv 1\pmod{30}$ the residue field is $\Fp_p$; with $\omega=65502465$, all $5{,}148{,}671$ orbits give $z_0=z_1=0$ (orbit sum $614{,}429{,}641$; \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}exact.cpp}). Corollary~\ref{cor:single-prime} with $m=30$ gives $\mathcal{P}(30p)$ in both cases.
+\end{proof}
+
+The next result shows that $p=53$ is the least prime $p\ge 7$ for which this argument works. In the terminology of Section~\ref{sec:3prime}, every $30p$ with $7\le p\le 47$ has a first-order lifting obstruction from $m=30$.
+
+\begin{theorem}[First-order lifting from \texorpdfstring{$\FF_{30}$}{F30} for \texorpdfstring{$7\le p\le 47$}{7<=p<=47}]
+\label{thm:30p-min}
+For every prime $p$ with $7\le p\le 47$ and every prime ideal $\pp\mid p$ of $\ZZ[\zeta_{30}]$, the matrix $\FF_{30}(\omega_\pp)$ over $\OO_{30}/\pp$ has a vanishing principal minor. Consequently $p=53$ ($N=1590$) is the least prime $p\ge 7$ for which first-order lifting from $\FF_{30}$ proves $\mathcal{P}(30p)$.
+\end{theorem}
+
+\begin{proof}
+Here $s(30,p)=1$ for $p\equiv 7,13,17,23\pmod{30}$ and $s(30,p)=2$ for $p\equiv 1,11,19,29\pmod{30}$. For each $p$ the program \texttt{scan\_\allowbreak{}30p\_\allowbreak{}minimality.cpp} tests one irreducible factor of $\Phi_{30}(x)\bmod p$ when $s(30,p)=1$ and all $4$ or $8$ factors when $s(30,p)=2$, and finds a singular principal minor for each (Table~\ref{tab:minimality}); by Lemma~\ref{lem:symmetry} this covers every prime ideal above $p$. All $31$ factor witnesses (covering the $38$ prime ideals above $7\le p\le 47$) are re-checked independently with python-flint in \texttt{companion\_\allowbreak{}audit.py}. The case $p=53$ is Theorem~\ref{thm:4prime}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{First-order lifting obstructions for $N=30p$ ($7\le p\le 47$): every prime ideal above $p$ in $\ZZ[\zeta_{30}]$ fails first-order lifting. For $s(30,p)=2$ ($p\in\{11,19,29,31,41\}$), all $4$ or $8$ irreducible factors of $\Phi_{30}(x)\bmod p$ were checked; one witness per symmetry-inequivalent class (all $31$ factor witnesses are re-checked in \texttt{companion\_\allowbreak{}audit.py}) is shown below. The witnesses are representative, not minimal: $k=|S|$ is the size of the subset shown, and the search may return a different valid witness (possibly of different size) on another run.}
+\label{tab:minimality}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccl@{}}
+\toprule
+$p$ & $N=30p$ & Field & $s(30,p)$ & $k=|S|$ & Representative singular subset $S\subset\ZZ/30\ZZ$ \\
+\midrule
+$7$ & $210$ & $\Fp_{7^4}$ & $1$ & $15$ & $\{0,1,2,3,5,6,7,8,10,11,12,16,17,21,25\}$ ($\omega^{-1}$) \\
+$11$ & $330$ & $\Fp_{11^2}$ & $2$ & $10,\,10$ & $\{0,2,3,6,7,8,10,12,18,24\}$; $\{0,2,3,5,7,9,12,14,21,23\}$ \\
+$13$ & $390$ & $\Fp_{13^4}$ & $1$ & $13$ & $\{0,1,2,3,5,6,9,10,11,12,15,18,23\}$ \\
+$17$ & $510$ & $\Fp_{17^4}$ & $1$ & $11$ & $\{0,1,3,4,6,7,9,12,13,18,23\}$ ($\omega^{-1}$) \\
+$19$ & $570$ & $\Fp_{19^2}$ & $2$ & $11,\,5$ & $\{0,1,2,3,4,9,10,13,15,21,24\}$; $\{0,2,3,6,9\}$ ($\omega^{-1}$) \\
+$23$ & $690$ & $\Fp_{23^4}$ & $1$ & $13$ & $\{0,1,2,3,4,5,10,12,13,15,20,21,22\}$ \\
+$29$ & $870$ & $\Fp_{29^2}$ & $2$ & $9,\,4$ & $\{0,1,4,8,9,13,14,21,22\}$; $\{0,1,7,8\}$ \\
+$31$ & $930$ & $\Fp_{31}$ & $2$ & $6,\,3$ & $\{0,1,5,7,14,22\}$ ($w=24$); $\{0,1,3\}$ ($w=3$) \\
+$37$ & $1110$ & $\Fp_{37^4}$ & $1$ & $12$ & $\{0,3,6,8,9,11,12,15,17,18,20,24\}$ ($\omega^{-1}$) \\
+$41$ & $1230$ & $\Fp_{41^2}$ & $2$ & $12,\,12$ & $\{0,1,3,5,7,9,11,14,15,21,22,24\}$; $\{0,1,2,3,4,6,8,9,10,11,12,21\}$ \\
+$43$ & $1290$ & $\Fp_{43^4}$ & $1$ & $13$ & $\{0,1,3,6,7,8,12,15,16,18,19,20,22\}$ \\
+$47$ & $1410$ & $\Fp_{47^4}$ & $1$ & $11$ & $\{0,1,2,3,9,10,11,12,16,20,22\}$ \\
+\midrule
+$53$ & $\mathbf{1590}$ & $\Fp_{53^4}$ & $1$ & \textbf{None} & \textbf{All $2^{30}-1$ minors nonzero} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Two- and three-prime orders}
+The same method with exact inversion in $\Fp_p[x]/(f)$ (extended Euclid) in place of division-free elimination gives five further orders.
+
+\begin{theorem}[Five two- and three-prime orders]
+\label{thm:poly-orders}
+$\mathcal{P}(N)$ holds for $N \in \{253 = 11\cdot 23,\; 286 = 2\cdot 11\cdot 13,\; 323 = 17\cdot 19,\; 391 = 17\cdot 23,\; 437 = 19\cdot 23\}$.
+\end{theorem}
+
+\begin{proof}
+For $(m,p)=(23,11)$, $(22,13)$, $(17,19)$, $(17,23)$ and $(19,23)$, respectively, $\FF_m(\omega)$ over the field of Table~\ref{tab:proved} (with $\omega=x$) has $z_0=z_1=0$ on all orbits of subsets $S\ni 0$ with $2\le|S|\le m/2$ under translations and the scalings $u$ with $u^2\in\langle p\rangle$, with the orbit sums of Table~\ref{tab:proved} (\texttt{prove\_\allowbreak{}poly\_\allowbreak{}orders.cpp}). Corollary~\ref{cor:single-prime} gives $\mathcal{P}(mp)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact finite-field certificates for Theorems~\ref{thm:4prime} and~\ref{thm:poly-orders} (division-free elimination for $m=30$; exact inversion otherwise), with Rabin irreducibility and orbit-sum completeness checks. In every case $z_0=z_1=0$.}
+\label{tab:proved}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcclrrr@{}}
+\toprule
+$N$ & $\nu(N)$ & $(m,p)$ & Finite field & Orbits & Orbit sum $\sum|\mathcal{O}|$ & Runtime \\
+\midrule
+$1590$ & $4$ & $(30,53)$ & $\Fp_{53}[x]/(x^4+21x^3+51x^2+33x+1)$ & $2{,}574{,}541$ & $614{,}429{,}641$ & $44.35\text{s}$ \\
+$3000002430$ & $4$ & $(30,100000081)$ & $\Fp_{100000081}$, $\omega=65502465$ & $5{,}148{,}671$ & $614{,}429{,}641$ & $3.64\text{s}$ \\
+$253$ & $2$ & $(23,11)$ & $\Fp_{11}[x]/(\Phi_{23})$ & $8{,}383$ & $4{,}194{,}280$ & $0.10\text{s}$ \\
+$286$ & $3$ & $(22,13)$ & $\Fp_{13}[x]/(\Phi_{22})$ & $11{,}316$ & $2{,}449{,}845$ & $0.06\text{s}$ \\
+$323$ & $2$ & $(17,19)$ & $\Fp_{19}[x]/(f_{17,8})$ & $259$ & $65{,}518$ & $0.03\text{s}$ \\
+$391$ & $2$ & $(17,23)$ & $\Fp_{23}[x]/(\Phi_{17})$ & $259$ & $65{,}518$ & $0.01\text{s}$ \\
+$437$ & $2$ & $(19,23)$ & $\Fp_{23}[x]/(f_{19,9})$ & $803$ & $262{,}124$ & $0.01\text{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Moduli and runtimes in Table~\ref{tab:proved}]
+Here $f_{17,8}(x) = x^8+7x^7+9x^6+10x^5+15x^4+10x^3+9x^2+7x+1\in\Fp_{19}[x]$ and $f_{19,9}(x) = x^9+11x^8+21x^7+14x^6+13x^5+8x^4+11x^3+2x^2+10x+22\in\Fp_{23}[x]$. All moduli are re-checked with python-flint in \texttt{companion\_\allowbreak{}audit.py}. The runtimes were measured on $24$ OpenMP threads with GCC~15.2 (\texttt{-O3 -fopenmp}); the programs compile without warnings under \texttt{-Wall -Wextra}.
+\end{remark}
+
+\subsection*{The order \texorpdfstring{$N=110$}{N=110}}
+The order $N=110=10\cdot 11$ is left undecided by \cite{WangZhang2026}, who exhibit a first-order (base-$10$) obstruction there \cite[Prop.~6.2, \S7.2]{WangZhang2026}. We record what the next terms of the $\PP$-adic expansion give. Since $11\equiv 1\pmod{10}$, the prime $11$ splits completely in $\OO_{10}=\ZZ[\zeta_{10}]$ as $\pp_w=(11,\zeta_{10}-w)$, $w\in\{2,6,7,8\}\subset\Fp_{11}^\times$; here $u\equiv 11^{-1}\equiv 1\pmod{10}$, so $\omega_{\pp_w}=w$. By Lemma~\ref{lem:symmetry}, $s(10,11)=2$, with classes $\{2,6\}$ ($6=2^{9}$) and $\{7,8\}$ ($8=7^{9}$) in $\Fp_{11}$. Over $\Fp_{11}$, $\FF_{10}(w)$ has $40$ singular subsets containing $0$ (of sizes $4$ and $6$) for $w\in\{7,8\}$ and $20$ (of sizes $3$ and $7$) for $w\in\{2,6\}$. At $w=2$ the singular subsets form exactly two orbits under translations and $x\mapsto -x$,
+\[
+B_3 = \{0,1,3\}, \qquad B_7 = \{0,1,2,3,4,6,7\},
+\]
+each of nullity $1$. Here $B_7$ is not the plain complement $B_3^c$ (indeed $\FF_{10}(2)[B_3^c,B_3^c]$ is nonsingular): rather $B_7^c=\{5,8,9\}=(-3B_3+8)\bmod 10$, because complementation sends $w\mapsto w^{-1}$ (Lemma~\ref{lem:symmetry}(iii)) and scaling by $3$ sends $w\mapsto w^{9}=w^{-1}$.
+
+Let $\PP$ be the prime of $\OO_{110}$ above $\pp_2$. We use the uniformizer $\varpi=\zeta_{11}^{-1}-1$, an associate of $\pi=\zeta_{11}-1$; then $e(\PP/\pp_2)=10$, $v_\PP(11)=10$, and $\zeta_{110}^{tt'}=\zeta_{10}^{ii'}(1+\varpi)^{jj'}$ for $t\leftrightarrow(i,j)$, $t'\leftrightarrow(i',j')$ (here $1=1\cdot 11-1\cdot 10$). Since $\zeta_{10}$ is the Teichm\"uller lift of $w$ in $\OO_{10,\pp_2}\cong\ZZ_{11}$, $\zeta_{10}\equiv w\pmod{\varpi^{10}}$, so all terms of order $\varpi^1,\dots,\varpi^9$ come from $(1+\varpi)^{jj'}$. For a set $S\subset\ZZ/10\ZZ$ with $\FF_{10}(2)[S,S]$ of nullity $1$ and null vector $v$, and a single-fiber set $I=\{(a,j_a):a\in S\}$ (all $c_a=1$, so $E=0$), the coefficient of $\varpi^1$ in $\det\FF_{110}[I,I]$ modulo $11$ is a nonzero multiple of the quadratic form
+\begin{equation}
+\label{eq:quad-form}
+Q_S(j) = \sum_{a,b\in S} w^{ab}\, v_a v_b\, j_a j_b \pmod{11},
+\end{equation}
+which is invariant under $j\mapsto j+c\mathbf{1}$ since $\sum_b w^{ab}v_b\equiv 0$. The derivation from the full second-order expansion is given in Appendix~\ref{app:n110}.
+
+\begin{theorem}[Second-order structure at \texorpdfstring{$N=110$}{N=110}]
+\label{thm:n110}
+Let $\PP$ be the prime of $\OO_{110}$ above $\pp_2=(11,\zeta_{10}-2)$.
+\begin{enumerate}
+    \item \emph{(Single-fiber sets over $B_3$.)} For $B_3$ with null vector $v=(6,4,1)^T\bmod 11$, $Q_{B_3}(0,x,y)\equiv 10x^2+9xy+6y^2\pmod{11}$, of discriminant $6$, a non-residue modulo $11$. Hence $Q_{B_3}(j_0,j_1,j_3)\equiv 0$ if and only if $j_0\equiv j_1\equiv j_3\pmod{11}$, and for every $I=\{(a,j_a):a\in B_3\}$, $\det\FF_{110}[I,I]\neq 0$ with $v_\PP(\det\FF_{110}[I,I])=1$ if the $j_a$ are not all equal and $=10$ if they are.
+    \item \emph{(Obstructions to a fixed-order local criterion.)} No criterion that reads the expansion at $\PP$ only up to order $\varpi^{E+k}$ with $k<10$ can prove $\mathcal{P}(110)$:
+    \begin{enumerate}
+        \item[(a)] $Q_{B_7}$ induces a nondegenerate quadratic form in $6$ variables over $\Fp_{11}$ (determinant $\equiv 10$), hence is isotropic; explicitly $I_7=\{(0,0),(1,1),(2,1),(3,1),(4,0),(6,0),(7,0)\}$ ($E=0$) has vanishing $\varpi^0$ and $\varpi^1$ coefficients and $v_\PP(\det\FF_{110}[I_7,I_7])=2$ (leading coefficient $8\bmod 11$);
+        \item[(b)] for every nonempty $S\subset\ZZ/11\ZZ$ of size $s$, the product set $B_3\times S$ has $E=3\binom{s}{2}$ and $v_\PP(\det\FF_{110}[B_3\times S,B_3\times S])=E+10s$;
+        \item[(c)] for $I_{\mathrm{2lvl}}=\{(0,0),(0,1),(1,0),(1,1),(2,0),(3,0),(3,1)\}$ ($T_0=\{0,1,2,3\}$, $T_1=B_3$, $E=3$), $\det\FF_{110}[I_{\mathrm{2lvl}},I_{\mathrm{2lvl}}]\equiv 0\pmod{11}$, so $v_\PP(\det\FF_{110}[I_{\mathrm{2lvl}},I_{\mathrm{2lvl}}])\ge 10>E+6$.
+    \end{enumerate}
+    \item \emph{(Reverse lift.)} For both irreducible quintic factors of $\Phi_{22}(x)\bmod 5$ ($x^5+x^4+4x^3+4x^2+3x+1$ and $x^5+3x^4+4x^3+4x^2+x+1$), $\FF_{22}$ over $\Fp_{5^5}$ has $15$ singular orbits out of $11{,}316$ (orbit sum $2{,}449{,}845$), so first-order lifting from $m=22$ at $p=5$ also fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 follows by evaluating \eqref{eq:quad-form} (checked over all of $\Fp_{11}^3$ in \texttt{companion\_\allowbreak{}audit.py}; the form, its discriminant and its anisotropy over $\Fp_{11}$ and over $\ZZ$ are also checked in \texttt{CarageaLee\allowbreak{}NonSidon.lean}). When $j_0=j_1=j_3$, translation reduces the minor to $\det\FF_{10}[B_3,B_3]$, which has exact $11$-adic valuation $1$ (Hensel lift $\zeta_{10}\equiv 12575\pmod{11^4}$), hence $v_\PP=10$. Parts~2(a) and~2(c) are verified in \texttt{companion\_\allowbreak{}audit.py} by exact determinants of the matrices $(w^{ii'}(1+\varpi)^{jj'})$ over $\Fp_{11}[\varpi]$, which compute $\det\FF_{110}[I,I]$ modulo $11$, i.e.\ modulo $\varpi^{10}$, since $\zeta_{10}\equiv w$ there. Part~2(b) follows from $\det(\FF_{10}[B_3,B_3]\otimes\FF_{11}[S,S])=(\det\FF_{10}[B_3,B_3])^s(\det\FF_{11}[S,S])^3$ together with $v_\PP(\det\FF_{10}[B_3,B_3])=10$ and $v_\PP(\det\FF_{11}[S,S])=\binom{s}{2}$ (Vandermonde). Part~3 is checked by \texttt{prove\_\allowbreak{}110\_\allowbreak{}f22.cpp}, including Rabin's test for both moduli and the orbit-sum check.
+\end{proof}
+
+%======================================================================
 \section{Computations and Reproducibility}
 \label{sec:verify}
 %======================================================================
@@ -524,8 +693,34 @@ All computations use exact integer or finite-field arithmetic (no floating point
     \item \texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}: normal-basis content computation for $5\times 5$ principal minors across the $25$ square-free base moduli of Table~\ref{tab:5x5-contents}, checked against that table.
     \item \texttt{prove\_\allowbreak{}21p\_\allowbreak{}deg6.cpp}, \texttt{prove\_\allowbreak{}21p\_\allowbreak{}orders.cpp}, and \texttt{prove\_\allowbreak{}165\_\allowbreak{}exact.cpp}: exhaustive finite-field searches for Theorem~\ref{thm:3prime-orders}(1)--(2), with checks of the multiplicative order of $\omega$, of field completeness, and of the orbit-sum identities.
     \item \texttt{audit\_\allowbreak{}all.py}: Python/FLINT computation of $c_3$ and $c_4$ for the $25$ base moduli of Theorem~\ref{thm:5x5-suite}(3), which is part of the certificate for that statement (not an independent check); in addition, an independent audit of the normal-basis M\"obius reconstruction, the primorial tables for $M_5=6, M_7=30, M_{11}=210$, the antipodal block factorizations, the $\Phi_{21}$ factors for $N\in\{357,483,777\}$, and every obstruction witness at $N\in\{105,165,210\}$.
-    \item \texttt{CarageaLee4x4.lean} (Lean~4.36.0, core library only): Lean checks the following arithmetic side-conditions used in the text, as $15$ statements about natural numbers proved by \texttt{omega}/\texttt{decide}: the partition bound ($|I|\le 5 \implies |T_r|\le 2$ for $r\ge 1$) and its $4\times 4$/$5\times 5$ forms, the $5\times 5$ fiber-collision reduction, $m$ square-free and $m\mid x^2\implies m\mid x$, the identity $a^2+b^2=2ab+(b-a)^2$, $m\nmid(b-a)^2$ for $0\le a<b<m$, a coprime-factor disjointness fact behind the condition $m\mid e(e-j)$, the numerical thresholds $3^3 < 7^2$, $4^4 < 17^2$, $5^5 < 59^2$ and the list $\{2,3,5,7,11,13\}$ of primes with $p^2\le 4^4$, two antipodal size/parity facts, and the orbit-sum identity for $m=33$. None of these statements concerns DFT minors or cyclotomic fields; the algebraic number theory is proved in Sections~\ref{sec:pointwise}--\ref{sec:4x4}. A script (\texttt{tools/audit\_\allowbreak{}lean\_\allowbreak{}axioms.py}) prints the axioms of every theorem in both Lean files; only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, and there is no \texttt{sorry} or \texttt{native\_\allowbreak{}decide}.
+    \item \texttt{code/\allowbreak{}specific\_\allowbreak{}orders/} (Section~\ref{sec:specific}): \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}small.cpp} ($\mathcal{P}(1590)$; about $2$ minutes on $8$ threads), \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}exact.cpp} ($\mathcal{P}(3{,}000{,}002{,}430)$), \texttt{prove\_\allowbreak{}poly\_\allowbreak{}orders.cpp} (Theorem~\ref{thm:poly-orders}), \texttt{scan\_\allowbreak{}30p\_\allowbreak{}minimality.cpp} (Theorem~\ref{thm:30p-min} and Table~\ref{tab:minimality}; about $4$ minutes) and \texttt{prove\_\allowbreak{}110\_\allowbreak{}f22.cpp} (Theorem~\ref{thm:n110}(3)), each with Rabin irreducibility, multiplicative-order and orbit-sum checks; and \texttt{companion\_\allowbreak{}audit.py}, an independent python-flint audit of the moduli of Table~\ref{tab:proved}, the Burnside orbit counts for $m=30$, all $31$ witnesses behind Table~\ref{tab:minimality}, and the facts about $\FF_{10}\bmod 11$ and the $\varpi$-adic valuations in Theorem~\ref{thm:n110}(1)--(2). (It also runs supplementary checks of material not used in this paper.)
+    \item \texttt{CarageaLee4x4.lean} (Lean~4.36.0, core library only): Lean checks the following arithmetic side-conditions used in the text, as $15$ statements about natural numbers proved by \texttt{omega}/\texttt{decide}: the partition bound ($|I|\le 5 \implies |T_r|\le 2$ for $r\ge 1$) and its $4\times 4$/$5\times 5$ forms, the $5\times 5$ fiber-collision reduction, $m$ square-free and $m\mid x^2\implies m\mid x$, the identity $a^2+b^2=2ab+(b-a)^2$, $m\nmid(b-a)^2$ for $0\le a<b<m$, a coprime-factor disjointness fact behind the condition $m\mid e(e-j)$, the numerical thresholds $3^3 < 7^2$, $4^4 < 17^2$, $5^5 < 59^2$ and the list $\{2,3,5,7,11,13\}$ of primes with $p^2\le 4^4$, two antipodal size/parity facts, and the orbit-sum identity for $m=33$. None of these statements concerns DFT minors or cyclotomic fields; the algebraic number theory is proved in Sections~\ref{sec:pointwise}--\ref{sec:4x4}.
+    \item \texttt{CarageaLee\allowbreak{}NonSidon.lean} (Lean~4.36.0, core library only): polynomial identities over an arbitrary commutative ring, proved by a verified normalizer, and the quadratic form of Theorem~\ref{thm:n110}(1): that $w=2$ has order $10$ modulo $11$, that $(6,4,1)$ lies in the kernel of $\FF_{10}(2)[B_3,B_3]\bmod 11$, the expansion $Q_{B_3}(0,x,y)\equiv 10x^2+9xy+6y^2$, and that this form vanishes modulo $11$ only at $x\equiv y\equiv 0$ (over $\Fp_{11}$ and over $\ZZ$). The file also checks $4\times 4$ determinant identities for sets $\{0,a,2a,c\}$ and for antipodal sets $\{0,m,a,b\}$ (the even--even case is the instance $r=1$, $s=2$ of \eqref{eq:antipodal-block}), which are not needed in this paper. A script (\texttt{tools/audit\_\allowbreak{}lean\_\allowbreak{}axioms.py}) prints the axioms of every theorem in both Lean files; only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, and there is no \texttt{sorry} or \texttt{native\_\allowbreak{}decide}.
 \end{itemize}
+
+\appendix
+
+%======================================================================
+\section{The Second-Order Expansion at \texorpdfstring{$N=110$}{N=110}}
+\label{app:n110}
+%======================================================================
+
+We keep the notation of the $N=110$ part of Section~\ref{sec:specific}: $\PP$ lies above $\pp_2=(11,\zeta_{10}-2)$, $w=2$, $\varpi=\zeta_{11}^{-1}-1$, and $\zeta_{110}^{tt'}=\zeta_{10}^{ii'}(1+\varpi)^{jj'}$. Let $I\subset\ZZ/10\ZZ\times\ZZ/11\ZZ$ have fibers $S_i=\{j_{i,0},\dots,j_{i,c_i-1}\}$, fiber levels $T_r$ and $E=\sum_i\binom{c_i}{2}$ as in Section~\ref{sec:pointwise}. For each nonempty fiber let $V_i=(j_{i,a}^r)_{0\le a,r<c_i}\in\mathrm{GL}_{c_i}(\ZZ_{11})$, $W_i=V_i^{-1}=(w^{(i)}_{r,a})$, and define the power moments
+\[
+\mu^{(i)}_{r,s} = \sum_{a=0}^{c_i-1} w^{(i)}_{r,a}\, j_{i,a}^s \in \ZZ_{11}.
+\]
+Then $\mu^{(i)}_{r,s}=\delta_{r,s}$ for $s<c_i$, and $\mu^{(i)}_{r,c_i}=(-1)^{c_i-1-r}e_{c_i-r}(S_i)$, where $e_\ell$ is the $\ell$-th elementary symmetric polynomial; in particular $\mu^{(i)}_{c_i-1,c_i}=\sum_{j\in S_i}j$. Put $W=\bigoplus_iW_i$ and scale row $(i_1,r_1)$ by $\varpi^{-r_1/2}$ and column $(i_2,r_2)$ by $\varpi^{-r_2/2}$ (formally, in an extension containing $\varpi^{1/2}$). The resulting matrix $M=\Delta^{-1/2}(W\FF_{110}[I,I]W^T)\Delta^{-1/2}$ has $\det M=\varpi^{-E}\det(W\FF_{110}[I,I]W^T)$ and, writing $(1+\varpi)^{n}=\sum_k\frac{\varpi^k}{k!}\sum_{l}s(k,l)n^l$ with $s(k,l)$ the signed Stirling numbers of the first kind,
+\begin{equation}
+\label{eq:exact-moment-expansion}
+M_{(i_1,r_1),(i_2,r_2)} = \zeta_{10}^{i_1 i_2} \sum_{k=0}^{\infty} \varpi^{k - \frac{r_1+r_2}{2}} \frac{1}{k!} \sum_{l=0}^{k} s(k,l)\,\mu^{(i_1)}_{r_1,l}\mu^{(i_2)}_{r_2,l}.
+\end{equation}
+Since $\mu^{(i)}_{r,l}=0$ for $l<r$, every nonzero term has $k\ge l\ge\max(r_1,r_2)\ge\frac{r_1+r_2}{2}$. Hence:
+\begin{itemize}
+    \item \emph{Order $\varpi^0$:} $M$ is block diagonal across levels, with blocks $\frac{1}{r!}\FF_{10}(w)[T_r,T_r]\pmod\PP$; this recovers \eqref{eq:clmp-mod}.
+    \item \emph{Order $\varpi^{1/2}$:} only adjacent levels $|r_1-r_2|=1$ are coupled; the $(r,r+1)$ entry is nonzero only for $i_1\in T_r\setminus T_{r+1}$ (where $\mu^{(i_1)}_{r,r+1}=\sum_{j\in S_{i_1}}j$) and $i_2\in T_{r+1}$ (where $\mu^{(i_2)}_{r+1,r+1}=1$).
+    \item \emph{Order $\varpi^1$ on the diagonal block $(r,r)$, $r\ge 1$:} the $l=r$ term is $-\frac{1}{2(r-1)!}\FF_{10}(w)[T_r,T_r]$, which annihilates the kernel of the $\varpi^0$ block, and the $l=r+1$ term is $\frac{1}{(r+1)!}\mu^{(i_1)}_{r,r+1}\mu^{(i_2)}_{r,r+1}w^{i_1i_2}$.
+\end{itemize}
+For a single-fiber set $I=\{(a,j_a):a\in S\}$ (only the level $r=0$, $E=0$) there are no $\varpi^{1/2}$ terms, and $\mu^{(a)}_{0,l}=j_a^l$. Then $M\equiv M_0+\varpi M_1\pmod{\varpi^2}$, where $M_0$ has entries $\zeta_{10}^{ab}\equiv w^{ab}$ (so $M_0\equiv\FF_{10}(w)[S,S]$ modulo $\PP$) and, from the $k=1$ term of \eqref{eq:exact-moment-expansion} ($s(1,0)=0$, $s(1,1)=1$), $M_1=(w^{ab}j_aj_b)_{a,b\in S}$. If $M_0$ has nullity $1$ with kernel spanned by $v$, then, $M_0$ being symmetric, $\operatorname{adj}(M_0)=c\,vv^T$ with $c\neq 0$, and the $\varpi^1$ coefficient of $\det M$ is $\operatorname{tr}(\operatorname{adj}(M_0)M_1)=c\,v^TM_1v=c\,Q_S(j)$, with $Q_S$ as in \eqref{eq:quad-form}.
 
 \section*{Use of AI tools}
 The author used large language models for literature search, for exploring candidate constructions, for writing parts of the verification code, and for drafting parts of the text. The author checked all proofs, computations and citations, and takes full responsibility for the content.
@@ -557,15 +752,15 @@ T.~Tao,
 \emph{An uncertainty principle for cyclic groups of prime order},
 Math.\ Res.\ Lett.\ \textbf{12} (2005), no.~1, 121--127.
 
-\bibitem{VatsCompanion2026}
-J.~Vats,
-\emph{Non-Sidon $4\times 4$ principal minors, Galois-splitting prime-ideal lifting, and explicit four-prime orders for the Caragea--Lee conjecture},
-companion note (2026), included in the directory \texttt{companion/} of the repository \url{https://github.com/jagritvats/caragea-lee-dft-4x4}.
-
 \bibitem{WangZhang2026}
 Y.~Wang and X.~Zhang,
 \emph{Prime multipliers of order ten: norm spectra, local charts, and selective lifting},
 arXiv:2608.22119v1 [math.NT] (2026).
+
+\bibitem{Zhou2025}
+W.~Zhou,
+\emph{Principal non-singularity of Fourier matrices on $\mathbb{Z}_p\times\mathbb{Z}_q$ and $\mathbb{Z}_2^k\times\mathbb{Z}_q$},
+arXiv:2505.01189v3 (2025, rev.\ Feb.\ 2026).
 
 \end{thebibliography}
 

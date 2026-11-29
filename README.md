@@ -3,7 +3,7 @@
 **Author:** Jagrit Vats (Independent Researcher, Bengaluru, India · [ORCID 0009-0007-6256-031X](https://orcid.org/0009-0007-6256-031X) · [github.com/jagritvats](https://github.com/jagritvats))  
 **Repository:** [github.com/jagritvats/caragea-lee-dft-4x4](https://github.com/jagritvats/caragea-lee-dft-4x4)
 
-This repository contains the manuscript `paper.tex` and the programs behind its computations: exact C++20 certifiers, independent Python/FLINT audits and cross-checks, and a small Lean 4.36.0 file checking arithmetic side-conditions. It also contains a companion note in `companion/`.
+This repository contains the manuscript `paper.tex` and the programs behind its computations: exact C++20 certifiers, independent Python/FLINT audits and cross-checks, and two small Lean 4.36.0 files checking arithmetic side-conditions and polynomial identities. The programs for the specific orders of Section 7 are in `code/specific_orders/`.
 
 ---
 
@@ -14,7 +14,8 @@ This repository contains the manuscript `paper.tex` and the programs behind its 
 | **4×4 case of the Caragea–Lee conjecture** (Theorem 4.2) | $\mathcal{P}_{\le 4}(N)$ holds for every square-free $N \ge 2$: every principal minor of $\mathcal{F}_N$ of order at most 4 is nonzero, and for $N\ge 4$ also every principal minor of order at least $N-4$ (Jacobi complementarity). | Flag-dependent lifting (Wang–Zhang, arXiv:2608.22119, Lemma 4.1 and Remark 4.2; a self-contained proof of the congruence is Lemma 2.1), the partition bound $\lvert T_r\rvert \le 2$ for $r\ge1$, and the Hadamard content bound ($p \le 13$) reduce everything to divisors of $2310$. `prove_4x4_all_sqfree.cpp` then computes all contents on $M_p \in \{6, 30, 210, 2310\}$ ($7$, $678$, $50{,}474$ and $7{,}439{,}227$ canonical sets; under one second). |
 | **Normal-basis Möbius coordinates** (Theorem 3.1) | $\mathrm{coord}_j(\sum_s c_s \zeta_m^{e_s}) = \sum_{m \mid e_s(e_s - j)} c_s \mu(\gcd(e_s, m))$ in the basis $\{\zeta_m^j : j \in (\mathbb{Z}/m)^\times\}$, $m$ square-free. | Proof in the paper; cross-checked against exact FLINT division modulo $\Phi_m$ (`verify_mobius_coord_vs_flint.py`, `audit_all.py`). |
 | **5×5 consequences and antipodal factorization** (Theorem 5.1) | $5\times5$ fiber-collision theorem; antipodal block factorization in even orders (families of orders 5–8); $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$ for 25 base moduli $m$. | `prove_5x5_contents.cpp`, `audit_all.py`. |
-| **Applications by exhaustive search** (Theorem 6.1) | $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$; $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$; first-order lifting obstructions at $N = 105$ and $N = 210$. | Lifting theorem of Caragea–Lee–Malikiosis–Pfander (arXiv:2505.24326, Thm. 1.4) at one prime ideal, with the hypothesis checked by exhaustive finite-field search: `prove_21p_deg6.cpp`, `prove_21p_orders.cpp`, `prove_165_exact.cpp`; witnesses re-checked in `audit_all.py`. |
+| **Applications by exhaustive search** (Theorem 6.1) | $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$; $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$; first-order lifting obstructions at $N = 105$ and $N = 210$. | Lifting theorem of Caragea–Lee–Malikiosis–Pfander (arXiv:2505.24326, Thm. 1.4) at one prime ideal (Corollary 2.4), with the hypothesis checked by exhaustive finite-field search: `prove_21p_deg6.cpp`, `prove_21p_orders.cpp`, `prove_165_exact.cpp`; witnesses re-checked in `audit_all.py`. |
+| **Specific orders** (Section 7, Theorems 7.1–7.5) | $\mathcal{P}(1590)$ and $\mathcal{P}(3{,}000{,}002{,}430)$ (four prime factors); every prime ideal above $p$ fails first-order lifting from $\mathcal{F}_{30}$ for $7 \le p \le 47$, so $p = 53$ is the least prime $p\ge 7$ for which it succeeds; $\mathcal{P}(N)$ for $N \in \{253, 286, 323, 391, 437\}$; second-order $\mathfrak{P}$-adic analysis at $N = 110$. | Same lifting theorem at one prime ideal, with the hypothesis checked by exhaustive exact finite-field computation and symmetry reduction (Lemma 2.5): programs in `code/specific_orders/` (section 4 below). |
 
 The flag-dependent ("pointwise") choice of prime ideal is due to Wang–Zhang (Remark 4.2 of arXiv:2608.22119). The new ingredients here are the partition bound, the content bound, and the finite certificate on the divisors of 2310; together they give $\mathcal{P}_{\le 4}(N)$ for all square-free $N$. Wang–Zhang do not prove this; their unconditional results are $\mathcal{P}(10p)$, $\mathcal{P}(10pq)$ for all but finitely many $q$, and $\mathcal{P}(310)$.
 
@@ -22,7 +23,7 @@ The flag-dependent ("pointwise") choice of prime ideal is due to Wang–Zhang (R
 
 ## Reproducing the computations
 
-The CI workflow (`.github/workflows/verify.yml`) runs everything below on every push.
+The CI workflow (`.github/workflows/verify.yml`) runs everything below on every push, except the two slow programs in `code/specific_orders/` (section 4).
 
 ### 1. C++20 certifiers (g++ with OpenMP; no external libraries)
 ```bash
@@ -62,7 +63,7 @@ python -B -W error crosscheck_content_spectra.py        # ~15 s; add --full-2310
 
 ### 3. Lean 4.36.0 (core library only, toolchain pinned in `lean-toolchain`)
 ```bash
-python tools/audit_lean_axioms.py CarageaLee4x4.lean companion/CarageaLeeNonSidon.lean
+python tools/audit_lean_axioms.py CarageaLee4x4.lean CarageaLeeNonSidon.lean
 ```
 The script does three things:
 1. It type-checks each file.
@@ -81,11 +82,38 @@ The script does three things:
   - the orbit-sum identity for $m=33$.
 
   None of these statements is about DFT minors or cyclotomic fields.
-- `companion/CarageaLeeNonSidon.lean` checks, over an arbitrary commutative ring:
-  - the polynomial identities used in the companion note: the 3-term AP $4\times4$ determinant expansion, the unit-modulus identity and the antipodal $4\times 4$ identities;
-  - the $N=110$ quadratic form over `Fin 11` and `Int`.
+- `CarageaLeeNonSidon.lean` has 76 theorems (including `private` ones), proved with a verified polynomial normalizer over an arbitrary commutative ring and by `decide`. They cover:
+  - the $N=110$ quadratic form of Theorem 7.5(1): $w = 2$ has order 10 mod 11, $(6,4,1)$ lies in the kernel of $\mathcal{F}_{10}(2)[B_3,B_3] \bmod 11$, $Q_{B_3}(0,x,y) \equiv 10x^2+9xy+6y^2$, and this form vanishes mod 11 only at $x \equiv y \equiv 0$ (over `Fin 11` and over `Int`);
+  - $4\times4$ determinant identities for sets $\{0,a,2a,c\}$ (3-term progression plus one element) and for antipodal sets $\{0,m,a,b\}$. These are not needed in the paper (the even–even antipodal case is the instance $r=1$, $s=2$ of the antipodal block factorization, Theorem 5.1(2)).
 
-The algebraic number theory is proved in `paper.tex` and is not formalized. This includes the lifting congruence, the Frobenius identity, the unramified Dedekind intersection, Galois-embedding invariance and Hadamard's inequality.
+The algebraic number theory is proved in `paper.tex` and is not formalized. This includes the lifting congruence, the Frobenius identity, the unramified Dedekind intersection, Galois-embedding invariance, Hadamard's inequality and the symmetry lemma (Lemma 2.5).
+
+### 4. Specific orders (`code/specific_orders/`, Section 7)
+
+All arithmetic is exact (integers and finite fields; no floating point). Each C++ program checks its claimed result with `CERT_CHECK` from `../../cert_check.hpp` (the repository root), which `-DNDEBUG` does not disable, and exits with status 1 if a check fails. The programs also run Rabin's irreducibility test on their moduli, check that $x$ has multiplicative order exactly $m$, and check orbit-sum completeness. The Python audit raises an explicit error (exit status 1) on any failed check and does not rely on `assert`.
+
+| Program | Result in `paper.tex` | Runtime (8 threads) | CI |
+| :--- | :--- | :--- | :--- |
+| `companion_audit.py` | Python/FLINT audit: the moduli of Table 4, the Burnside orbit counts for $m = 30$, all 31 witnesses behind Table 3, and the facts about $\mathcal{F}_{10} \bmod 11$, the form $Q_{B_3}$ and the $\varpi$-adic valuations in Theorem 7.5(1)–(2). It also runs supplementary checks of material not used in the paper (identities for non-Sidon $4\times4$ minors, a splitting-index formula, and norm and Galois-splitting checks for $\mathcal{F}_{10}$ and $\mathcal{F}_{13}$). | a few seconds | yes |
+| `prove_4prime_exact.cpp` | $\mathcal{P}(3{,}000{,}002{,}430)$, $p = 100000081$ (Theorem 7.1, Table 4): $5{,}148{,}671$ orbits, orbit sum $614{,}429{,}641$ | about 5 s | yes |
+| `prove_poly_orders.cpp` | $\mathcal{P}(N)$ for $N \in \{253, 286, 323, 391, 437\}$ (Theorem 7.3, Table 4) | about 4 s | yes |
+| `prove_110_f22.cpp` | failure of the reverse lift $\mathcal{F}_{22}/\mathbb{F}_{5^5}$ for $N = 110$: 15 singular orbits out of $11{,}316$ for both factors (Theorem 7.5(3)) | under 1 s | yes |
+| `prove_4prime_small.cpp` | $\mathcal{P}(1590)$ (Theorem 7.1, Table 4): $2{,}574{,}541$ orbits, orbit sum $614{,}429{,}641$ | about 2 min | no |
+| `scan_30p_minimality.cpp` | first-order lifting from $\mathcal{F}_{30}$ fails for $7 \le p \le 47$ and succeeds for $p = 53$ (Theorem 7.2, Table 3) | about 4 min | no |
+
+`prove_poly_orders.cpp` also runs $(m,p) = (21,11)$ and $(26,7)$, for which this lift does not apply (singular orbits exist); these are not used in the paper. `prove_110_f22.cpp` also runs $\mathcal{F}_{21}/\mathbb{F}_{5^6}$, consistent with the obstruction at $N = 105$ in Theorem 6.1(3). Each program's header gives its method, expected output and build command.
+
+The witness printed by `scan_30p_minimality.cpp` for a failing factor is the first singular subset found by any thread and can differ between runs; any such witness suffices. The 31 witnesses listed in `companion_audit.py` (and the representatives in Table 3) come from one run and are re-checked there independently.
+
+```bash
+cd code/specific_orders
+pip install -r ../../requirements.txt
+python -B -W error companion_audit.py
+for f in prove_4prime_exact prove_poly_orders prove_110_f22 prove_4prime_small scan_30p_minimality; do
+  g++ -O2 -std=c++20 -fopenmp -Wall -Wextra -DNDEBUG "$f.cpp" -o "$f" && ./"$f" || exit 1
+done
+```
+CI runs `companion_audit.py` and the three fast programs on every push. The two slow programs (`prove_4prime_small`, `scan_30p_minimality`, about 6 min together on 8 threads, longer on a 4-core CI runner) are run by hand; set `OMP_NUM_THREADS` to limit the thread count. The runtimes in Table 4 of `paper.tex` were measured on 24 threads.
 
 ---
 
@@ -100,7 +128,8 @@ The algebraic number theory is proved in `paper.tex` and is not formalized. This
 - `verify_mobius_coord_vs_flint.py`: Möbius formula vs. FLINT division on 13,000 sampled $4\times 4$ minors.
 - `crosscheck_content_spectra.py`: independent cross-check of the content spectra (not a certificate).
 - `CarageaLee4x4.lean`, `lean-toolchain`, `tools/audit_lean_axioms.py`: Lean side-conditions and the axiom audit.
-- `companion/`: companion note (`paper.tex`, `CarageaLeeNonSidon.lean`, `README.md`) and its programs in `companion/code/`; see `companion/README.md`.
+- `code/specific_orders/`: programs for Section 7 (specific orders); see section 4 above.
+- `CarageaLeeNonSidon.lean`: Lean polynomial identities, including the $N = 110$ quadratic form.
 - `.github/workflows/verify.yml`: CI.
 - `CITATION.cff`, `.zenodo.json`, `LICENSE`, `requirements.txt`: metadata.
 

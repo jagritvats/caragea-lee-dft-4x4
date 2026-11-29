@@ -29,12 +29,12 @@ jobs:
       - name: prove_165_exact (P_{<=14}(165))
         run: ./prove_165_exact
 
-  companion-programs:
-    name: Companion note programs (fast subset)
+  specific-orders:
+    name: Specific-order programs (fast subset)
     runs-on: ubuntu-24.04
     defaults:
       run:
-        working-directory: companion/code
+        working-directory: code/specific_orders
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
           python-version: "3.12"
       - name: Install pinned dependencies
         run: pip install -r ../../requirements.txt
-      - name: companion_audit.py
+      - name: companion_audit.py (Section 7 audit)
         run: python -B -W error companion_audit.py
       - name: Build (with -DNDEBUG; certificate checks do not use assert)
         run: |
@@ -50,11 +50,11 @@ jobs:
           for f in prove_4prime_exact prove_poly_orders prove_110_f22; do
             g++ -O2 -std=c++20 -fopenmp -Wall -Wextra -DNDEBUG "$f.cpp" -o "$f"
           done
-      - name: prove_4prime_exact (P(3,000,002,430), Theorem 6.1(1))
+      - name: prove_4prime_exact (P(3,000,002,430), Theorem 7.1)
         run: ./prove_4prime_exact
-      - name: prove_poly_orders (P(253), P(286), P(323), P(391), P(437), Theorem 6.1(3))
+      - name: prove_poly_orders (P(253), P(286), P(323), P(391), P(437), Theorem 7.3)
         run: ./prove_poly_orders
-      - name: prove_110_f22 (reverse lift for N = 110 fails, Theorem 5.1(3))
+      - name: prove_110_f22 (reverse lift for N = 110 fails, Theorem 7.5(3))
         run: ./prove_110_f22
 
   python-audits:
@@ -88,4 +88,4 @@ jobs:
       - name: Check toolchain version
         run: lean --version | grep -F "version 4.36.0"
       - name: Type-check and audit axioms of all theorems
-        run: python3 tools/audit_lean_axioms.py CarageaLee4x4.lean companion/CarageaLeeNonSidon.lean
+        run: python3 tools/audit_lean_axioms.py CarageaLee4x4.lean CarageaLeeNonSidon.lean

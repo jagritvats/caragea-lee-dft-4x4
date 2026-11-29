@@ -1,16 +1,16 @@
 // prove_110_f22.cpp
 //
-// Purpose: Theorem 5.1(3) of companion/paper.tex (failure of the reverse lift for
+// Purpose: Theorem 7.5(3) of paper.tex (failure of the reverse lift for
 //   N = 110 = 22 * 5). For both irreducible quintic factors f of Phi_22(x) mod 5, the
 //   matrix F_22(w) over F_5[x]/(f), w = x, has singular principal minors: 15 singular
 //   orbits (for w and w^{-1} together) out of 11,316 canonical orbits, with orbit sum
 //   2,449,845. Hence first-order lifting from m = 22 at p = 5 cannot prove P(110).
-//   As a consistency check with the main paper (first-order obstruction at N = 105,
-//   m = 21, p = 5), it also runs F_21 over F_{5^6} for the two degree-6 factors of
+//   As a consistency check with Theorem 6.1(3) of paper.tex (first-order obstruction
+//   at N = 105, m = 21, p = 5), it also runs F_21 over F_{5^6} for the two degree-6 factors of
 //   Phi_21(x) mod 5; both have singular orbits.
 //
 // Method: canonical orbits of subsets S of Z/m with 0 in S and 2 <= |S| <= m/2 under
-//   translations and the scalings u with u^2 in <p> mod m (Theorem 3.1(2)), tested by
+//   translations and the scalings u with u^2 in <p> mod m (Lemma 2.5 of paper.tex), tested by
 //   division-free elimination over F_{p^d}; Rabin irreducibility test of each modulus,
 //   check that x has multiplicative order exactly m, and orbit-sum completeness check
 //   sum |orbit| = sum_{k=2}^{m/2} C(m, k).
@@ -263,7 +263,7 @@ int main() {
     // Phi_22 mod 5 = (x^5+x^4+4x^3+4x^2+3x+1)(x^5+3x^4+4x^3+4x^2+x+1).
     Result a = prove_order(22, 5, {1, 3, 4, 4, 1, 1});
     Result b = prove_order(22, 5, {1, 1, 4, 4, 3, 1});
-    // Claimed result (Theorem 5.1(3)): 15 singular orbits out of 11,316 for each factor.
+    // Claimed result (Theorem 7.5(3)): 15 singular orbits out of 11,316 for each factor.
     CERT_CHECK(a.orbits == 11316 && a.z0 == 8 && a.z1 == 7 && a.z0 + a.z1 == 15);
     CERT_CHECK(b.orbits == 11316 && b.z0 == 7 && b.z1 == 8 && b.z0 + b.z1 == 15);
     // Phi_21 mod 5 factors x^6+2x^4+2x^3+2x^2+1 and x^6+4x^5+3x^4+x^3+3x^2+4x+1.

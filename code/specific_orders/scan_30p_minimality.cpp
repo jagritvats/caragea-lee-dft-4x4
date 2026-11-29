@@ -1,13 +1,13 @@
 // scan_30p_minimality.cpp
 //
-// Purpose: Theorem 6.1(2) and Table 3 of companion/paper.tex (minimality of N = 1590
-//   among first-order lifts N = 30p from F_30). For every prime 7 <= p <= 47 and every
+// Purpose: Theorem 7.2 and Table 3 of paper.tex (N = 1590 is the least N = 30p,
+//   p >= 7, for which first-order lifting from F_30 succeeds). For every prime 7 <= p <= 47 and every
 //   prime ideal above p in Z[zeta_30], F_30(w) over the residue field has a singular
 //   principal minor; for p = 53 it has none (this repeats the check of
 //   prove_4prime_small.cpp for N = 1590).
 //
 // Method: for each p, the irreducible factors f of Phi_30(x) mod p listed in main()
-//   are tested. When s(30, p) = 1 all factors are symmetry-equivalent (Theorem 3.1(2))
+//   are tested. When s(30, p) = 1 all factors are symmetry-equivalent (Lemma 2.5)
 //   and one factor is tested; when s(30, p) = 2 all 4 or 8 factors are tested (stopping
 //   at the first factor without a singular minor). For each factor: Rabin's test that f
 //   is irreducible, a check that x has multiplicative order exactly 30, and a scan of

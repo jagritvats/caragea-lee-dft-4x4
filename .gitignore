@@ -18,3 +18,8 @@ prove_21p_deg6
 prove_21p_orders
 prove_165_exact
 .DS_Store
+prove_4prime_exact
+prove_4prime_small
+prove_poly_orders
+prove_110_f22
+scan_30p_minimality

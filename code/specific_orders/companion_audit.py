@@ -1,40 +1,39 @@
 """
-companion_audit.py: exact Python/FLINT audit for the companion note companion/paper.tex
-("Non-Sidon 4x4 Principal Minors, Galois-Splitting Prime-Ideal Lifting, and Explicit
-Four-Prime Orders for the Caragea-Lee Conjecture").
+companion_audit.py: exact Python/FLINT audit for Section 7 of paper.tex ("Full principal
+nonsingularity for specific orders"). The file name is historical: this material was
+first written up as a separate note and is now part of paper.tex.
 
 All arithmetic is exact (integers, sympy polynomials, python-flint nmod_poly/nmod_mat);
 no floating point is used. Every check raises CertificateError on failure, and the
 script then exits with status 1. The checks do not use assert, so `python -O` does not
 disable them.
 
-  [1] Section 2, Theorem 2.2 (non-Sidon 4x4 principal minors):
-      - non-Sidon 4-set (|S+S| <= 9) <=> 3-AP, additive quadruple or antipodal pair,
-        checked exhaustively for 11 square-free N <= 30 (Lemma 2.1);
-      - Proposition 2.4: symbolic identities for A, B, |B|^2 - |A|^2 and B|_{u=w^k};
-      - Proposition 2.5: the parallelogram determinant identity, and exact
-        Z[x]/(Phi_N(x)) evaluation of all 520 parallelograms for square-free N | 30;
-      - Proposition 2.6: the antipodal determinant identities.
-  [2] Section 3, Theorem 3.1(2): the splitting index [G : <G^2, -1>] formula for all
-      square-free 2 <= m <= 100, and the exception list {2} U {q, 2q : q = 3 mod 4}.
-  [3] Section 4, Theorem 4.1:
-      - checks of all 2^m - 1 nonempty subsets for the Galois-splitting certificates
-        (m, p, w) = (10, 31, 29), (13, 131, 112), (13, 313, 249);
-      - norm computation over all 74 D_10-orbits with 2 <= k <= 8 (no complementarity
-        shortcut): the norm-bad primes of F_10 are {3, 11, 31}.
-  [4] Section 5, Theorem 5.1 (N = 110):
+Checks used in paper.tex:
+  [4] Section 7, Theorem 7.5 (N = 110):
       - singular subsets of F_10(w) over F_11 for the 4 prime ideals above 11
         (w in {2, 6, 7, 8});
       - B_7 = (-3*B_3 + 8)^c, and B_3^c is nonsingular;
       - the quadratic form Q_{B_3}(0, x, y) = 10x^2 + 9xy + 6y^2 (disc 6, (6/11) = -1)
         and its zero set over F_11^3;
-      - the three obstructions, by exact determinants in F_11[pi].
-  [5] Section 6, Theorem 6.1 and Tables 2-3:
+      - the three obstructions of Theorem 7.5(2), by exact determinants in F_11[pi].
+  [5] Section 7, Theorems 7.1-7.3 and Tables 3-4:
       - Burnside orbit counts for m = 30 (|G| = 120: 5,148,671; |G| = 240: 2,574,541)
         and sum_{k=2}^{15} C(30, k) = 614,429,641;
-      - irreducibility and Phi_m divisibility of every polynomial modulus of Table 2;
+      - irreducibility and Phi_m divisibility of every polynomial modulus of Table 4;
       - every singular witness from scan_30p_minimality.cpp (31 witnesses, all primes
-        7 <= p <= 47, all prime-ideal classes above p).
+        7 <= p <= 47, all prime-ideal classes above p; Table 3).
+
+Supplementary checks of material NOT used in paper.tex (kept for reference):
+  [1] non-Sidon 4x4 principal minors: the classification of 4-sets with |S+S| <= 9
+      (3-AP, additive quadruple, antipodal pair) for 11 square-free N <= 30; symbolic
+      determinant identities for these three shapes; exact Z[x]/(Phi_N(x)) evaluation
+      of all 520 parallelograms for square-free N | 30. (Every 4x4 principal minor is
+      nonzero for square-free N by Theorem 4.2 of paper.tex.)
+  [2] the formula for [G : <G^2, -1>], G = (Z/m)^x, for all square-free 2 <= m <= 100,
+      and the list of m <= 100 with index 1.
+  [3] checks of all 2^m - 1 nonempty subsets for (m, p, w) = (10, 31, 29),
+      (13, 131, 112), (13, 313, 249), and the norms over all 74 D_10-orbits with
+      2 <= k <= 8: the norm-bad primes of F_10 are {3, 11, 31} (cf. Wang-Zhang).
 
 Run:      python -B -W error companion_audit.py   (requirements: ../../requirements.txt)
 Runtime:  a few seconds.
@@ -59,7 +58,7 @@ def check(cond, msg="certificate check failed"):
 
 
 def audit_nonsidon_4x4():
-    print("\n[1] Section 2: non-Sidon 4x4 principal minors (Theorem 2.2)")
+    print("\n[1] Supplementary (not used in paper.tex): non-Sidon 4x4 principal minors")
     # 1a. Verify combinatorial equivalence:
     #     non-Sidon 4-set (|S+S| <= 9) <=> 3-AP OR additive quadruple OR antipodal pair (N even, y-x = N/2)
     for N in [5, 6, 7, 10, 11, 13, 14, 15, 21, 22, 30]:
@@ -167,7 +166,7 @@ def audit_nonsidon_4x4():
 
 
 def audit_splitting_index():
-    print("\n[2] Section 3: splitting index formula (Theorem 3.1(2))")
+    print("\n[2] Supplementary (not used in paper.tex): splitting index formula")
     exceptions = []
     for m in range(2, 101):
         facs = sp.factorint(m)
@@ -199,7 +198,7 @@ def audit_splitting_index():
 
 
 def audit_families():
-    print("\n[3] Section 4: families mp and certificates (Theorem 4.1)")
+    print("\n[3] Supplementary (not used in paper.tex): F_10 norms and splitting certificates")
     # 3a. Rank of every one of the 2^m - 1 nonempty principal submatrices (no symmetry reduction).
     for m, p, w in [(10, 31, 29), (13, 131, 112), (13, 313, 249)]:
         check(pow(w, m, p) == 1)
@@ -267,7 +266,7 @@ def audit_families():
 
 
 def audit_n110():
-    print("\n[4] Section 5: N = 110 (Theorem 5.1)")
+    print("\n[4] paper.tex Section 7: N = 110 (Theorem 7.5)")
     p = 11
     m = 10
     # 4a. Singular subsets containing 0 for each of the 4 roots of Phi_10 mod 11.
@@ -361,7 +360,7 @@ def audit_n110():
 
 
 def audit_4prime():
-    print("\n[5] Section 6: four-prime orders, minimality for 7 <= p <= 47, 2- and 3-prime orders (Theorem 6.1)")
+    print("\n[5] paper.tex Section 7: four-prime orders, 30p for 7 <= p <= 47, 2- and 3-prime orders (Theorems 7.1-7.3)")
     # 5a. Burnside orbit counts and subset sum for m = 30.
     expected_subsets = sum(math.comb(30, k) for k in range(2, 16))
     check(expected_subsets == 614429641)
@@ -397,7 +396,7 @@ def audit_4prime():
         check(orbits == expected_orbits, f"{name}: got {orbits}, expected {expected_orbits}")
     print("  [PASS] Burnside orbit counts: |G|=120 -> 5,148,671; |G|=240 -> 2,574,541; subsets = 614,429,641.")
 
-    # 5b. FLINT irreducibility and Phi_m divisibility checks for every modulus of Table 2.
+    # 5b. FLINT irreducibility and Phi_m divisibility checks for every modulus of Table 4.
     x = sp.Symbol('x')
     proved_polys = [
         ("N=1590 (30*53)", 30, 53, [1, 33, 51, 21, 1]),

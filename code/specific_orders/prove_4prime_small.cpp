@@ -1,13 +1,13 @@
 // prove_4prime_small.cpp
 //
-// Purpose: certifies P(1590), 1590 = 2*3*5*53 (Theorem 6.1(1) and Table 2 of
-//   companion/paper.tex). By the single-prime-ideal lifting criterion (Theorem 3.1(1))
+// Purpose: certifies P(1590), 1590 = 2*3*5*53 (Theorem 7.1 and Table 4 of
+//   paper.tex). By the single-prime-ideal lifting criterion (Corollary 2.4)
 //   with m = 30 and p = 53, it suffices that every principal minor of F_30(w) over
 //   F_{53^4} = F_53[x]/(x^4 + 21x^3 + 51x^2 + 33x + 1) is nonzero, for w = x and w^{-1}.
 //
 // Method: for p = 43, 47, 53 we have ord_30(p) = 4 and p^2 = 19 mod 30, so every unit
 //   u of Z/30 satisfies u^2 in {1, 19} = <p>; hence all 240 maps of AGL(1, 30) preserve
-//   singularity (Theorem 3.1(2)). The program enumerates canonical AGL(1, 30)-orbits of
+//   singularity (Lemma 2.5). The program enumerates canonical AGL(1, 30)-orbits of
 //   subsets S with 0 in S and 2 <= |S| <= 15, tests each for w and w^{-1} (Jacobi
 //   complementarity covers |S| > 15) by division-free elimination over F_{p^4}, and
 //   checks completeness by the orbit-sum identity sum |orbit| = 614,429,641.

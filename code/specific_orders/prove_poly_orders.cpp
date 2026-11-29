@@ -1,14 +1,13 @@
 // prove_poly_orders.cpp
 //
 // Purpose: certifies P(N) for the 2- and 3-prime orders N in {253, 286, 323, 391, 437}
-//   (Theorem 6.1(3) and Table 2 of companion/paper.tex; N = 253 is also the reverse lift
-//   used for the family 11p in Theorem 4.1 and Table 1). For N = m*p the single-prime-
-//   ideal lifting criterion (Theorem 3.1(1)) requires that every principal minor of
+//   (Theorem 7.3 and Table 4 of paper.tex). For N = m*p the single-prime-
+//   ideal lifting criterion (Corollary 2.4) requires that every principal minor of
 //   F_m(w) over F_p[x]/(f) is nonzero, where f is an irreducible factor of Phi_m mod p
 //   and w = x (also w^{-1} when -1 is not in <p> mod m).
 //
 // Method: canonical orbits of subsets S of Z/m with 0 in S and 2 <= |S| <= m/2 under
-//   translations and the scalings u with u^2 in <p> mod m (Theorem 3.1(2)); Jacobi
+//   translations and the scalings u with u^2 in <p> mod m (Lemma 2.5); Jacobi
 //   complementarity covers |S| > m/2. Each modulus is checked irreducible by Rabin's
 //   test, x is checked to have multiplicative order exactly m, and completeness is
 //   checked by the orbit-sum identity sum |orbit| = sum_{k=2}^{m/2} C(m, k).
