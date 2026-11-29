@@ -4,6 +4,7 @@
 \usepackage{booktabs,array,longtable}
 \usepackage{hyperref}
 \usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -89,7 +90,7 @@ This paper establishes five main results:
     \item \textbf{Theorem~\ref{thm:4prime} (First Explicit $4$-Prime Orders and Minimality Certification):} As applications of \cite[Thm.~1.4]{CLMP2025} by exhaustive search, we prove $\mathcal{P}(1590)$ ($1590=2\cdot 3\cdot 5\cdot 53$) and $\mathcal{P}(3{,}000{,}002{,}430)$ ($2\cdot 3\cdot 5\cdot 100000081$), certify $N=1590$ as the exact minimal $4$-prime order $30p$ accessible via first-order prime-ideal lifting from $\FF_{30}$ (verifying explicit singular witnesses across all $17$ symmetry-inequivalent prime-ideal classes, via $31$ explicit factor witnesses covering all $38$ prime ideals above $7\le p\le 47$), and prove five new $2$- and $3$-prime orders $N\in\{253,286,323,391,437\}$.
 \end{enumerate}
 
-The symbolic identities, finite-field certificates, irreducibility checks, orbit-sum completeness checks, and obstruction witnesses are checked by the programs in \texttt{companion/code/} of the accompanying repository: the Python/FLINT audit \texttt{companion\_audit.py} and the C++ programs \texttt{prove\_4prime\_small.cpp}, \texttt{prove\_4prime\_exact.cpp}, \texttt{prove\_poly\_orders.cpp}, \texttt{scan\_30p\_minimality.cpp} and \texttt{prove\_110\_f22.cpp}. Each program exits with a nonzero status if any of its checks fails.
+The symbolic identities, finite-field certificates, irreducibility checks, orbit-sum completeness checks, and obstruction witnesses are checked by the programs in \texttt{companion/code/} of the accompanying repository: the Python/FLINT audit \texttt{companion\_\allowbreak{}audit.py} and the C++ programs \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}small.cpp}, \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}exact.cpp}, \texttt{prove\_\allowbreak{}poly\_\allowbreak{}orders.cpp}, \texttt{scan\_\allowbreak{}30p\_\allowbreak{}minimality.cpp} and \texttt{prove\_\allowbreak{}110\_\allowbreak{}f22.cpp}. Each program exits with a nonzero status if any of its checks fails.
 
 %======================================================================
 \section{Non-Vanishing of All Non-Sidon $4\times 4$ Principal Minors}
@@ -235,7 +236,7 @@ We eliminate Classes (I)--(II) directly from \eqref{eq:par-det} and \eqref{eq:3c
     \item $\cos\frac{\pi(a^2+b^2)}{N}=\pm 1 \implies N\mid (a^2+b^2)$, so $b^2\equiv -a^2\pmod N$ and again $a^2\equiv \pm ab\pmod N$. For any odd prime $p\mid N$: if $p\mid a$, then $p\mid b^2\implies p\mid b$, contradicting $\gcd(a,b,N)=1$; if $p\nmid a$, then $b\equiv \pm a\pmod p \implies 0\equiv a^2+b^2\equiv 2a^2\pmod p$, impossible for odd $p$. Thus $N\mid 2$, contradicting $N\ge 5$.
 \end{itemize}
 
-For Classes (III) and (IV), note that folding $\pm x+k$ into $[0,1]$ preserves reduced denominators. Let $p$ be any odd prime dividing $N$. Since $\gcd(a,b,N)=1$, $p$ cannot divide all three of $a^2-b^2$, $a^2+b^2$, and $2ab$ (otherwise $p\mid 2a^2$ and $p\mid 2b^2$, so $p\mid a$ and $p\mid b$). Therefore every odd prime $p\mid N$ divides the reduced denominator of at least one of $r_1,r_2,r_3$. Since $N$ is square-free, this forces $N\mid 6$ in Class (III) and $N\mid 30$ in Class (IV). Exact polynomial arithmetic in $\ZZ[x]/(\Phi_N(x))$ across all $520$ parallelograms for $N\in\{5,6,10,15,30\}$ (specifically $4,8,32,84,392$ parallelograms respectively; checked in \texttt{companion\_audit.py}) confirms zero vanishing minors.
+For Classes (III) and (IV), note that folding $\pm x+k$ into $[0,1]$ preserves reduced denominators. Let $p$ be any odd prime dividing $N$. Since $\gcd(a,b,N)=1$, $p$ cannot divide all three of $a^2-b^2$, $a^2+b^2$, and $2ab$ (otherwise $p\mid 2a^2$ and $p\mid 2b^2$, so $p\mid a$ and $p\mid b$). Therefore every odd prime $p\mid N$ divides the reduced denominator of at least one of $r_1,r_2,r_3$. Since $N$ is square-free, this forces $N\mid 6$ in Class (III) and $N\mid 30$ in Class (IV). Exact polynomial arithmetic in $\ZZ[x]/(\Phi_N(x))$ across all $520$ parallelograms for $N\in\{5,6,10,15,30\}$ (specifically $4,8,32,84,392$ parallelograms respectively; checked in \texttt{companion\_\allowbreak{}audit.py}) confirms zero vanishing minors.
 \end{proof}
 
 \begin{proposition}[Case (iii): Antipodal Pair for Even Square-Free $N=2m$]
@@ -367,7 +368,10 @@ Principal nonsingularity $\mathcal{P}(N)$ holds for all square-free integers in 
     \item $N = 13p$ for every prime $p \notin \{13, 53, 79, 2081\}$ (at most $3$ unresolved primes);
     \item $N = 14p$ for every prime $p \notin \{2,7\}\cup \mathcal{E}_{14}$, where $|\mathcal{E}_{14}|=26$ and
     \[
-    \mathcal{E}_{14} = \{13, 29, 41, 43, 71, 83, 113, 127, 197, 281, 379, 421, 491, 617, 659, 701, 743, 953, 1093, 1289, 1597, 1667, 2129, 3697, 7883, 11131\};
+    \begin{aligned}
+    \mathcal{E}_{14} = \{&13, 29, 41, 43, 71, 83, 113, 127, 197, 281, 379, 421, 491,\\
+    &617, 659, 701, 743, 953, 1093, 1289, 1597, 1667, 2129, 3697, 7883, 11131\};
+    \end{aligned}
     \]
     \item $N = 15p$ for every prime $p \notin \{3,5\}\cup \mathcal{E}_{15}$, where $|\mathcal{E}_{15}|=14$ and
     \[
@@ -377,7 +381,7 @@ Principal nonsingularity $\mathcal{P}(N)$ holds for all square-free integers in 
 Moreover, an independent unreduced norm computation across all $74$ $D_{10}$-orbits of sizes $2\le k\le 8$ (without complementarity shortcuts) confirms the exact norm-bad prime set $\{3,11,31\}$ of $\FF_{10}$ and the certificate $(m,p,w)=(10,31,29)$ of Wang--Zhang \cite{WangZhang2026}, yielding $\mathcal{P}(10p)$ for all $p\notin\{2,5,11\}$.
 \end{theorem}
 
-Table~\ref{tab:families} summarizes the exact prime-by-prime breakdown. In addition, we ran zero-shortcut brute-force checks over all $2^m-1$ nonempty subsets for the Galois-splitting certificates $(10,31,29)$ ($N=310$), $(13,131,112)$ ($N=1703$), and $(13,313,249)$ ($N=4069$) in \texttt{companion\_audit.py}, confirming zero singular minors.
+Table~\ref{tab:families} summarizes the exact prime-by-prime breakdown. In addition, we ran zero-shortcut brute-force checks over all $2^m-1$ nonempty subsets for the Galois-splitting certificates $(10,31,29)$ ($N=310$), $(13,131,112)$ ($N=1703$), and $(13,313,249)$ ($N=4069$) in \texttt{companion\_\allowbreak{}audit.py}, confirming zero singular minors.
 
 \begin{table}[ht]
 \centering
@@ -460,7 +464,11 @@ Let $\PP=(11,\zeta_{10}-2,\pi)$ in $\OO_{110}$.
 \end{theorem}
 
 \begin{proof}
-Part~1 follows from direct evaluation of \eqref{eq:quad-form} (verified exhaustively over $\Fp_{11}^3$ in \texttt{companion\_audit.py}); when $j_0=j_1=j_3$, translation invariance reduces to $\det\FF_{10}[B_3,B_3]$, which via Hensel lifting $\zeta_{10}\equiv 12575\pmod{11^4}$ has exact $11$-adic valuation $1$, hence $v_\PP = 10\cdot 1 = 10$. Part~2(a) and 2(c) are verified by exact polynomial determinants over $\Fp_{11}[\pi]$ in \texttt{companion\_audit.py}; Part~2(b) follows from $\det(\FF_{10}[B_3,B_3]\otimes \FF_{11}[S,S]) = (\det\FF_{10}[B_3,B_3])^s (\det\FF_{11}[S,S])^3$ together with $v_\PP(\det\FF_{10}[B_3,B_3])=10$ and $v_\PP(\det\FF_{11}[S,S]) = \binom{s}{2}$ (Vandermonde). Part~3 is checked by \texttt{prove\_110\_f22.cpp}, including a Rabin irreducibility test of both moduli and the orbit-sum check.
+Part~1 follows from direct evaluation of \eqref{eq:quad-form} (verified exhaustively over $\Fp_{11}^3$ in \texttt{companion\_\allowbreak{}audit.py}); when $j_0=j_1=j_3$, translation invariance reduces to $\det\FF_{10}[B_3,B_3]$, which via Hensel lifting $\zeta_{10}\equiv 12575\pmod{11^4}$ has exact $11$-adic valuation $1$, hence $v_\PP = 10\cdot 1 = 10$. Part~2(a) and 2(c) are verified by exact polynomial determinants over $\Fp_{11}[\pi]$ in \texttt{companion\_\allowbreak{}audit.py}; Part~2(b) follows from
+\[
+\det(\FF_{10}[B_3,B_3]\otimes \FF_{11}[S,S]) = (\det\FF_{10}[B_3,B_3])^s (\det\FF_{11}[S,S])^3
+\]
+together with $v_\PP(\det\FF_{10}[B_3,B_3])=10$ and $v_\PP(\det\FF_{11}[S,S]) = \binom{s}{2}$ (Vandermonde). Part~3 is checked by \texttt{prove\_\allowbreak{}110\_\allowbreak{}f22.cpp}, including a Rabin irreducibility test of both moduli and the orbit-sum check.
 \end{proof}
 
 %======================================================================
@@ -490,13 +498,14 @@ All results of this section are applications of the lifting theorem \cite[Thm.~1
 \end{enumerate}
 \end{theorem}
 
-Tables~\ref{tab:proved} and \ref{tab:minimality} record the exact finite-field certificates, orbit-sum audits, and minimality witnesses. They are computed by \texttt{prove\_4prime\_small.cpp} ($N=1590$), \texttt{prove\_4prime\_exact.cpp} ($N=3{,}000{,}002{,}430$), \texttt{prove\_poly\_orders.cpp} (the $2$- and $3$-prime orders) and \texttt{scan\_30p\_minimality.cpp} (Table~\ref{tab:minimality}); the moduli and all $31$ witnesses are re-checked independently with python-flint in \texttt{companion\_audit.py}.
+Tables~\ref{tab:proved} and \ref{tab:minimality} record the exact finite-field certificates, orbit-sum audits, and minimality witnesses. They are computed by \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}small.cpp} ($N=1590$), \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}exact.cpp} ($N=3{,}000{,}002{,}430$), \texttt{prove\_\allowbreak{}poly\_\allowbreak{}orders.cpp} (the $2$- and $3$-prime orders) and \texttt{scan\_\allowbreak{}30p\_\allowbreak{}minimality.cpp} (Table~\ref{tab:minimality}); the moduli and all $31$ witnesses are re-checked independently with python-flint in \texttt{companion\_\allowbreak{}audit.py}.
 
 \begin{table}[ht]
 \centering
 \caption{Exact finite-field proofs (division-free for $4$-prime orders; exact polynomial inversion for $2$- and $3$-prime orders) with Rabin irreducibility and exact orbit-sum completeness audits.}
 \label{tab:proved}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llclrrr@{}}
 \toprule
 $N$ & Factorization & $\omega(N)$ & Finite field & Orbits & Orbit sum $\sum|\mathcal{O}|$ & Runtime \\
@@ -514,9 +523,10 @@ $437$ & $19\cdot 23$ & $2$ & $\Fp_{23}[x]/(f_{19,9})$ & $803$ & $262{,}124$ & $0
 
 \begin{table}[ht]
 \centering
-\caption{Minimality certification for $N=30p$ ($7\le p\le 47$): every prime ideal above $p$ in $\ZZ[\zeta_{30}]$ fails first-order lifting. For $s(30,p)=2$ ($p\in\{11,19,29,31,41\}$), all $4$ or $8$ irreducible factors of $\Phi_{30}(x)\bmod p$ were checked; one witness per symmetry-inequivalent class (all $31$ factor witnesses are re-checked in \texttt{companion\_audit.py}) is shown below. The witnesses are representative, not minimal: $k=|S|$ is the size of the subset shown, and the search may return a different valid witness (possibly of different size) on another run.}
+\caption{Minimality certification for $N=30p$ ($7\le p\le 47$): every prime ideal above $p$ in $\ZZ[\zeta_{30}]$ fails first-order lifting. For $s(30,p)=2$ ($p\in\{11,19,29,31,41\}$), all $4$ or $8$ irreducible factors of $\Phi_{30}(x)\bmod p$ were checked; one witness per symmetry-inequivalent class (all $31$ factor witnesses are re-checked in \texttt{companion\_\allowbreak{}audit.py}) is shown below. The witnesses are representative, not minimal: $k=|S|$ is the size of the subset shown, and the search may return a different valid witness (possibly of different size) on another run.}
 \label{tab:minimality}
 \small
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}rrcccl@{}}
 \toprule
 $p$ & $N=30p$ & Field & $s(30,p)$ & $k=|S|$ & Representative singular subset $S\subset\ZZ/30\ZZ$ \\
@@ -540,7 +550,7 @@ $53$ & $\mathbf{1590}$ & $\Fp_{53^4}$ & $1$ & \textbf{None} & \textbf{All $2^{30
 \end{table}
 
 \begin{remark}[Explicit Moduli in Table~\ref{tab:proved}]
-In Table~\ref{tab:proved}, $f_{17,8}(x) = x^8+7x^7+9x^6+10x^5+15x^4+10x^3+9x^2+7x+1\in\Fp_{19}[x]$ and $f_{19,9}(x) = x^9+11x^8+21x^7+14x^6+13x^5+8x^4+11x^3+2x^2+10x+22\in\Fp_{23}[x]$. The runtimes in Table~\ref{tab:proved} were measured on $24$ OpenMP threads with GCC~15.2 (\texttt{-O3 -fopenmp}). The programs compile without warnings under \texttt{-Wall -Wextra}, and the moduli are re-checked with python-flint in \texttt{companion\_audit.py}.
+In Table~\ref{tab:proved}, $f_{17,8}(x) = x^8+7x^7+9x^6+10x^5+15x^4+10x^3+9x^2+7x+1\in\Fp_{19}[x]$ and $f_{19,9}(x) = x^9+11x^8+21x^7+14x^6+13x^5+8x^4+11x^3+2x^2+10x+22\in\Fp_{23}[x]$. The runtimes in Table~\ref{tab:proved} were measured on $24$ OpenMP threads with GCC~15.2 (\texttt{-O3 -fopenmp}). The programs compile without warnings under \texttt{-Wall -Wextra}, and the moduli are re-checked with python-flint in \texttt{companion\_\allowbreak{}audit.py}.
 \end{remark}
 
 %======================================================================
