@@ -6,7 +6,7 @@ This directory contains an earlier companion note on the Caragea–Lee conjectur
   1. nonvanishing of all non-Sidon $4\times 4$ principal minors (3-term arithmetic progressions, additive quadruples, antipodal pairs) for every square-free $N \ge 5$;
   2. the Galois-splitting index $s(m,p) = [G : \langle G^2, -1, p \rangle]$ and the families $N \in \{11p, 13p, 14p, 15p\}$ outside explicit finite lists of primes;
   3. a second-order $\mathfrak{P}$-adic analysis of $N = 110$;
-  4. the first explicit $4$-prime orders $N = 1590 = 2 \cdot 3 \cdot 5 \cdot 53$ and $N = 3{,}000{,}002{,}430$, obtained as applications of the lifting theorem of Caragea–Lee–Malikiosis–Pfander (arXiv:2505.24326, Thm. 1.4) by exhaustive finite-field search. (Infinite families of $4$-prime orders with a very large fourth prime already follow from Thm. 1.5 of that paper.)
+  4. explicit $4$-prime orders $N = 1590 = 2 \cdot 3 \cdot 5 \cdot 53$ and $N = 3{,}000{,}002{,}430$, obtained as applications of the lifting theorem of Caragea–Lee–Malikiosis–Pfander (arXiv:2505.24326, Thm. 1.4) by exhaustive finite-field search. (Infinite families of $4$-prime orders with a very large fourth prime already follow from Thm. 1.5 of that paper.)
 - **`CarageaLeeNonSidon.lean`**: Lean 4.36.0 file (core library only; no Mathlib, no `sorry`, no `native_decide`) checking the polynomial identities used in the note over an arbitrary commutative ring (3-term AP $4\times 4$ determinant expansion and unit-modulus identity, antipodal $4\times 4$ determinant identities) and the $N = 110$ anisotropic quadratic form over `Fin 11` and `Int`.
 
 - **`code/`**: the programs behind the computational results of the note (listed below).

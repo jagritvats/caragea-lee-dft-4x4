@@ -15,6 +15,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \newcommand{\FF}{\mathcal{F}}
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\QQ}{\mathbb{Q}}
@@ -43,12 +44,12 @@
 \begin{document}
 
 \begin{abstract}
-The Caragea--Lee conjecture asserts that all principal minors of the $N\times N$ discrete Fourier transform matrix $\FF_N = (\zeta_N^{jk})_{0\le j,k < N}$ are nonzero if and only if $N$ is square-free. We advance this conjecture along four fronts:
+The Caragea--Lee conjecture asserts that all principal minors of the $N\times N$ discrete Fourier transform matrix $\FF_N = (\zeta_N^{jk})_{0\le j,k < N}$ are nonzero when $N$ is square-free (Caragea and Lee proved that vanishing principal minors exist when $N\ge 4$ is not square-free). We advance this conjecture along four fronts:
 \begin{enumerate}
     \item \emph{All non-Sidon $4\times 4$ principal minors:} We prove that for every square-free $N\ge 5$ and every $4$-element subset $S\subset \ZZ/N\ZZ$ that is not a Sidon set (equivalently, $|S+S|\le 9$), $\det\FF_N[S,S]\neq 0$. Our proof classifies non-Sidon $4$-sets into three exhaustive families---sets containing a $3$-term arithmetic progression, additive quadruples, and antipodal pairs when $N$ is even---and resolves each by exact cyclotomic and trigonometric identities, reducing the open $4\times 4$ conjecture strictly to Sidon $4$-sets.
     \item \emph{Galois-splitting index:} Building on the finite-characteristic lifting framework of Caragea--Lee--Malikiosis--Pfander and the local prime-ideal chart criterion of Wang--Zhang, we determine the exact number of symmetry-inequivalent prime-ideal classes above $p\nmid m$ in $\ZZ[\zeta_m]$ as $s(m,p) = [G:\langle G^2,-1,p\rangle]$, where $G=(\ZZ/m\ZZ)^\times$. We prove that nontrivial Galois splitting occurs for every square-free $m\ge 2$ except $m\in \{2\}\cup\{q,2q : q\equiv 3\pmod 4\}$.
     \item \emph{Four new infinite families and $N=110$ obstructions:} Combining exact cyclotomic norm spectra with Galois-splitting lifting, we establish principal nonsingularity for the new infinite families $N=11p$ (outside at most $\{67,199,419\}$), $N=13p$ (outside at most $\{53,79,2081\}$, with $13/18$ bad primes rescued by Galois splitting), $N=14p$ (outside $26$ explicit primes), and $N=15p$ (outside $14$ explicit primes, with $41/56$ bad primes rescued), alongside an independent verification of Wang--Zhang's $N=10p$ ($p\neq 11$) theorem. For the unique unresolved case $N=110$ of $N=10p$, we carry out an exact second-order $\PP$-adic expansion, proving nonvanishing with valuation $v_\PP\in\{1,10\}$ on single-fiber $B_3$-subsets via an anisotropic quadratic form of discriminant $6\bmod 11$, while exhibiting three rigorous obstructions (isotropic $B_7$, constant-fiber $B_3\times S$ valuation jumps $+10|S|$, and cross-level $\pi^{1/2}$ cancellation) that block fixed-order local lifting, as well as exhaustive failure of the reverse lift $\FF_{22}/\Fp_{5^5}$.
-    \item \emph{First explicit $4$-prime orders and minimality certification:} Applying the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025} at a single prime ideal, with its hypothesis checked by exhaustive search (infinite families of $4$-prime orders, with an astronomically large fourth prime, already follow from \cite[Thm.~1.5]{CLMP2025}). Via exact finite-field elimination (division-free for $4$-prime orders) audited by Rabin irreducibility self-tests and exact orbit-sum completeness assertions, we prove principal nonsingularity for the $4$-prime square-free orders $N = 1590 = 2\cdot 3\cdot 5\cdot 53$ and $N = 3{,}000{,}002{,}430 = 2\cdot 3\cdot 5\cdot 100000081$, certify $N=1590$ as the exact minimal $4$-prime order of the form $30p$ reachable by first-order lifting from $\FF_{30}$ (with explicit verified singular witnesses across all $17$ symmetry-inequivalent prime-ideal classes, via $31$ explicit factor witnesses covering all $38$ prime ideals above $7\le p\le 47$), and establish five additional $2$- and $3$-prime orders $N\in\{253,286,323,391,437\}$.
+    \item \emph{Explicit $4$-prime orders and minimality certification:} Applying the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025} at a single prime ideal, with its hypothesis checked by exhaustive search (infinite families of $4$-prime orders, with an astronomically large fourth prime, already follow from \cite[Thm.~1.5]{CLMP2025}). Via exact finite-field elimination (division-free for $4$-prime orders) audited by Rabin irreducibility self-tests and exact orbit-sum completeness assertions, we prove principal nonsingularity for the $4$-prime square-free orders $N = 1590 = 2\cdot 3\cdot 5\cdot 53$ and $N = 3{,}000{,}002{,}430 = 2\cdot 3\cdot 5\cdot 100000081$, certify $N=1590$ as the exact minimal $4$-prime order of the form $30p$ reachable by first-order lifting from $\FF_{30}$ (with explicit verified singular witnesses across all $17$ symmetry-inequivalent prime-ideal classes, via $31$ explicit factor witnesses covering all $38$ prime ideals above $7\le p\le 47$), and establish five additional $2$- and $3$-prime orders $N\in\{253,286,323,391,437\}$.
 \end{enumerate}
 \end{abstract}
 
@@ -59,21 +60,23 @@ The Caragea--Lee conjecture asserts that all principal minors of the $N\times N$
 \label{sec:intro}
 %======================================================================
 
-Let $N\ge 2$ be an integer, let $\zeta_N = e^{2\pi i/N}$, and let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier transform (DFT) matrix. By Chebotarev's theorem (see Tao \cite{Tao2005} for an uncertainty-principle proof), \emph{every} square submatrix of $\FF_p$ is nonsingular when $p$ is prime. For composite $N$, non-principal minors can vanish (even for square-free $N$, such as $N=6$), whereas restricting attention to \emph{principal} submatrices $\FF_N[S,S] = (\zeta_N^{jk})_{j,k\in S}$ ($S\subset \ZZ/N\ZZ$) reveals a sharp arithmetic dichotomy motivated by Gabor frame theory and hierarchical exponential Riesz bases.
+Let $N\ge 2$ be an integer, let $\zeta_N = e^{2\pi i/N}$, and let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier transform (DFT) matrix. By Chebotarev's theorem (see Tao \cite{Tao2005} for an uncertainty-principle proof), \emph{every} square submatrix of $\FF_p$ is nonsingular when $p$ is prime. For composite $N$, non-principal minors can vanish (even for square-free $N$, such as $N=6$), whereas restricting attention to \emph{principal} submatrices $\FF_N[S,S] = (\zeta_N^{jk})_{j,k\in S}$ ($S\subset \ZZ/N\ZZ$) reveals a sharp arithmetic dichotomy, first studied in connection with hierarchical Riesz bases of exponentials.
 
-Let $\mathcal{P}(N)$ denote the statement that $\det\FF_N[S,S]\neq 0$ for every nonempty subset $S\subset \ZZ/N\ZZ$. In \cite{CarageaLee2024}, Caragea and Lee proved that $\mathcal{P}(N)$ fails whenever $N$ is not square-free, and posed the following conjecture (also formulated in the context of Cabrelli--Molter--Pfander):
+Let $\mathcal{P}(N)$ denote the statement that $\det\FF_N[S,S]\neq 0$ for every nonempty subset $S\subset \ZZ/N\ZZ$. In \cite[Thm.~1.2]{CarageaLee2024}, Caragea and Lee proved that $\mathcal{P}(N)$ fails whenever $N\ge 4$ is not square-free, and, with Malikiosis and Pfander, posed the following conjecture (first explicitly formulated by Cabrelli--Molter--Negreira \cite{CMN2025}):
 
 \medskip
-\noindent\textbf{Conjecture (Caragea--Lee \cite{CarageaLee2024}).} \emph{$\mathcal{P}(N)$ holds if and only if $N$ is square-free.}
+\noindent\textbf{Conjecture (Caragea--Lee).} \emph{If $N$ is square-free, then all principal minors of $\FF_N$ are nonzero} \cite[Conj.~1.3(b)]{CarageaLee2024}.
 \medskip
+
+\noindent Together with \cite[Thm.~1.2]{CarageaLee2024}, this would give: $\mathcal{P}(N)$ holds if and only if $N$ is square-free.
 
 Over 2024--2026, substantial partial progress has been achieved by several groups:
 \begin{itemize}
-    \item \textbf{Fixed minor sizes:} Caragea and Lee \cite{CarageaLee2024} proved that all $2\times 2$ and $3\times 3$ (and, by Jacobi complementarity, $(N-2)\times (N-2)$ and $(N-3)\times (N-3)$) principal minors of $\FF_N$ are nonzero for every square-free $N$. The $4\times 4$ case has remained open in general.
+    \item \textbf{Fixed minor sizes:} Caragea and Lee \cite{CarageaLee2024} proved that all $2\times 2$ and $3\times 3$ (and, by Jacobi complementarity, $(N-2)\times (N-2)$ and $(N-3)\times (N-3)$) principal minors of $\FF_N$ are nonzero for every square-free $N\ge 4$ \cite[Thm.~1.1]{CarageaLee2024}. The $4\times 4$ case has remained open in general.
     \item \textbf{Asymptotic two-prime results:} Zhou \cite{Zhou2025} established $\mathcal{P}(pq)$ for primes $p,q$ when $q$ is sufficiently large and generates $(\ZZ/p\ZZ)^\times$, together with permuted variants over $\ZZ_2^k\times \ZZ_q$ ($k\in\{1,2,3\}$).
-    \item \textbf{Finite-characteristic lifting and small-$m$ infinite families:} Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ and proved $\mathcal{P}(N)$ for all square-free $N\in\{2p, 3p, 5p, 6p, 7p\}$ \cite[Thm.~1.4]{CLMP2025}; iterating the lifting, \cite[Thm.~1.5]{CLMP2025} gives infinite families with any number of prime factors under growth conditions on the primes (for instance $N=2\cdot 3\cdot 29\cdot p_4$ for every prime $p_4>87^{2436}$).
+    \item \textbf{Finite-characteristic lifting and small-$m$ infinite families:} Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ and proved $\mathcal{P}(N)$ for all square-free $N\in\{2p,3p,5p,6p,7p\}$ \cite[Thm.~1.3]{CLMP2025} via the lifting theorem \cite[Thm.~1.4]{CLMP2025}; iterating the lifting, \cite[Thm.~1.5]{CLMP2025} gives infinite families with any number of prime factors under growth conditions on the primes (for instance $N=2\cdot 3\cdot 29\cdot p_4$ for every prime $p_4>87^{2436}$; this instance is our evaluation of the bound in \cite[Thm.~1.5]{CLMP2025}).
     \item \textbf{Isolated composite orders:} Gu, Zhou, and Wang \cite{GZW2026} used exact division-free arithmetic over extension fields to establish $\mathcal{P}(70)$ (via $\FF_{10}/\Fp_{7^4}$) and $\mathcal{P}(143)$ (via $\FF_{11}/\Fp_{13^{10}}$).
-    \item \textbf{Local prime-ideal charts and $N=10p$:} Wang and Zhang \cite{WangZhang2026} computed the exact norm spectrum of $\FF_{10}$ (primes $\{2,3,5,11,31\}$), observed that principal nonsingularity need only hold at a \emph{single} prime ideal $\pp\mid p$ of $\ZZ[\zeta_m]$ (local charts), resolved $p=31$ ($N=310$) thereby proving $\mathcal{P}(10p)$ for all primes $p\notin\{2,5,11\}$, and isolated $N=110$ as the unique square-free obstruction of the $10p$ family.
+    \item \textbf{Local prime-ideal charts and $N=10p$:} Wang and Zhang \cite{WangZhang2026} computed the exact norm spectrum of $\FF_{10}$ (primes $\{2,3,5,11,31\}$), observed that principal nonsingularity need only hold at a \emph{single} prime ideal $\pp\mid p$ of $\ZZ[\zeta_m]$ (local charts), resolved $p=31$ ($N=310$, \cite[Prop.~6.1]{WangZhang2026}) and, together with \cite[Prop.~5.4]{CLMP2025} for $p=3$, proved $\mathcal{P}(10p)$ for all primes $p\notin\{2,5,11\}$ \cite[Thm.~1.1]{WangZhang2026}, leaving $N=110$ undecided and exhibiting a first-order (base-$10$) obstruction there \cite[Prop.~6.2, \S7.2]{WangZhang2026}.
 \end{itemize}
 
 Prior to the present work, no general family of $4\times 4$ principal minors beyond isolated small orders had been settled for all square-free $N$, no infinite family $N=mp$ with $m\ge 11$ was known, no group-theoretic classification explained when local prime-ideal charts split into inequivalent finite-field Fourier matrices, and no explicit $4$-prime square-free order ($\omega(N)=4$) of moderate size had been certified (the $4$-prime orders covered by \cite[Thm.~1.5]{CLMP2025} have an enormous largest prime factor).
@@ -87,13 +90,13 @@ This paper establishes five main results:
     \item \textbf{Theorem~\ref{thm:galois} (Galois-Splitting Lifting and Splitting Index):} Extending the local-chart criterion of Wang--Zhang \cite{WangZhang2026}, we prove that the number of symmetry-inequivalent prime-ideal classes of $\ZZ[\zeta_m]$ above $p\nmid m$ is exactly $s(m,p) = [G:\langle G^2,-1,p\rangle]$ where $G=(\ZZ/m\ZZ)^\times$. Over all $p\nmid m$, the maximal splitting index $[G:\langle G^2,-1\rangle]$ equals $2^r$ if every odd prime $q\mid m$ satisfies $q\equiv 1\pmod 4$, and $2^{r-1}$ otherwise (where $r$ is the number of odd prime divisors of $m$). In particular, nontrivial Galois splitting occurs for every square-free $m\ge 2$ except $m\in\{2\}\cup\{q,2q : q\equiv 3\pmod 4\}$.
     \item \textbf{Theorem~\ref{thm:families} (Four New Infinite Families $11p, 13p, 14p, 15p$):} Exact cyclotomic determinant norms paired with Theorem~\ref{thm:galois} establish $\mathcal{P}(11p)$ for all $p\notin\{11,67,199,419\}$ (after directly proving $N=253$), $\mathcal{P}(13p)$ for all $p\notin\{13,53,79,2081\}$ (rescuing $13/18$ bad primes), $\mathcal{P}(14p)$ outside $26$ explicit primes, and $\mathcal{P}(15p)$ outside $14$ explicit primes (rescuing $41/56$ bad primes), while independently confirming Wang--Zhang's result for $N=10p$ ($p\notin\{2,5,11\}$).
     \item \textbf{Theorem~\ref{thm:n110} (Second-Order $\PP$-adic Analysis and Obstructions at $N=110$):} At $\pp=(11,\zeta_{10}-2)$, $\FF_{10}\bmod\pp$ has exactly two singular $D_{10}$-orbits, $B_3=\{0,1,3\}$ and the scaled complement $B_7 = (-3B_3+8)^c = \{0,1,2,3,4,6,7\}$, both of nullity $1$. Using exact Vandermonde power-moment expansions, we show that the $\pi^1$ quadratic form $Q_{B_3}$ is anisotropic over $\Fp_{11}$ ($\disc=6$, $\left(\frac{6}{11}\right)=-1$), giving exact valuations $v_\PP\in\{1,10\}$ on single-fiber $B_3$-subsets, while proving three explicit obstructions (isotropic rank-$6$ form $Q_{B_7}$, constant-fiber product valuation excess $+10|S|$, and cross-level $\pi^{1/2}$ cancellation) that prevent any fixed-order $\pi^{E+k}$ ($k<10$) local lifting criterion from closing $N=110$. We also verify exhaustively that the reverse lift $\FF_{22}/\Fp_{5^5}$ fails ($15$ singular orbits).
-    \item \textbf{Theorem~\ref{thm:4prime} (First Explicit $4$-Prime Orders and Minimality Certification):} As applications of \cite[Thm.~1.4]{CLMP2025} by exhaustive search, we prove $\mathcal{P}(1590)$ ($1590=2\cdot 3\cdot 5\cdot 53$) and $\mathcal{P}(3{,}000{,}002{,}430)$ ($2\cdot 3\cdot 5\cdot 100000081$), certify $N=1590$ as the exact minimal $4$-prime order $30p$ accessible via first-order prime-ideal lifting from $\FF_{30}$ (verifying explicit singular witnesses across all $17$ symmetry-inequivalent prime-ideal classes, via $31$ explicit factor witnesses covering all $38$ prime ideals above $7\le p\le 47$), and prove five new $2$- and $3$-prime orders $N\in\{253,286,323,391,437\}$.
+    \item \textbf{Theorem~\ref{thm:4prime} (Explicit $4$-Prime Orders and Minimality Certification):} As applications of \cite[Thm.~1.4]{CLMP2025} by exhaustive search, we prove $\mathcal{P}(1590)$ ($1590=2\cdot 3\cdot 5\cdot 53$) and $\mathcal{P}(3{,}000{,}002{,}430)$ ($2\cdot 3\cdot 5\cdot 100000081$), certify $N=1590$ as the exact minimal $4$-prime order $30p$ accessible via first-order prime-ideal lifting from $\FF_{30}$ (verifying explicit singular witnesses across all $17$ symmetry-inequivalent prime-ideal classes, via $31$ explicit factor witnesses covering all $38$ prime ideals above $7\le p\le 47$), and prove five new $2$- and $3$-prime orders $N\in\{253,286,323,391,437\}$.
 \end{enumerate}
 
 The symbolic identities, finite-field certificates, irreducibility checks, orbit-sum completeness checks, and obstruction witnesses are checked by the programs in \texttt{companion/code/} of the accompanying repository: the Python/FLINT audit \texttt{companion\_\allowbreak{}audit.py} and the C++ programs \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}small.cpp}, \texttt{prove\_\allowbreak{}4prime\_\allowbreak{}exact.cpp}, \texttt{prove\_\allowbreak{}poly\_\allowbreak{}orders.cpp}, \texttt{scan\_\allowbreak{}30p\_\allowbreak{}minimality.cpp} and \texttt{prove\_\allowbreak{}110\_\allowbreak{}f22.cpp}. Each program exits with a nonzero status if any of its checks fails.
 
 %======================================================================
-\section{Non-Vanishing of All Non-Sidon $4\times 4$ Principal Minors}
+\section{Non-Vanishing of All Non-Sidon \texorpdfstring{$4\times 4$}{4x4} Principal Minors}
 \label{sec:4x4}
 %======================================================================
 
@@ -354,7 +357,7 @@ Theorem~\ref{thm:galois} explains sharply why prime-ideal splitting succeeds dra
 \end{remark}
 
 %======================================================================
-\section{Four New Infinite Families ($N=11p, 13p, 14p, 15p$) and Independent Confirmation of $N=10p$}
+\section{Four New Infinite Families (\texorpdfstring{$N=11p, 13p, 14p, 15p$}{N=11p, 13p, 14p, 15p}) and Independent Confirmation of \texorpdfstring{$N=10p$}{N=10p}}
 \label{sec:families}
 %======================================================================
 
@@ -403,7 +406,7 @@ $15p$ & $56$ & $1$ ($2$) & $41$ & $0$ & $14$ primes ($\mathcal{E}_{15}$) \\
 \end{table}
 
 %======================================================================
-\section{Second-Order $\PP$-adic Structure and Lifting Obstructions at $N=110$}
+\section{Second-Order \texorpdfstring{$\PP$}{P}-adic Structure and Lifting Obstructions at \texorpdfstring{$N=110$}{N=110}}
 \label{sec:n110}
 %======================================================================
 
@@ -472,7 +475,7 @@ together with $v_\PP(\det\FF_{10}[B_3,B_3])=10$ and $v_\PP(\det\FF_{11}[S,S]) = 
 \end{proof}
 
 %======================================================================
-\section{Explicit Four-Prime Orders, Minimality Certification, and New $2$-/$3$-Prime Orders}
+\section{Explicit Four-Prime Orders, Minimality Certification, and New \texorpdfstring{$2$-/$3$}{2-/3}-Prime Orders}
 \label{sec:4prime}
 %======================================================================
 
@@ -573,12 +576,17 @@ The author used large language models for literature search, for exploring candi
 \bibitem{CarageaLee2024}
 A.~Caragea and D.~G.~Lee,
 \emph{On the principal minors of Fourier matrices},
-arXiv:2409.09793 (2024).
+arXiv:2409.09793v4 [math.FA] (2024; revised 2025).
 
 \bibitem{CLMP2025}
 A.~Caragea, D.~G.~Lee, R.~D.~Malikiosis, and G.~E.~Pfander,
 \emph{Principal minors of Fourier matrices of square-free order},
-arXiv:2505.24326v3 (2025).
+arXiv:2505.24326v3 [math.FA] (2025).
+
+\bibitem{CMN2025}
+C.~Cabrelli, U.~Molter, and F.~Negreira,
+\emph{Weaving Riesz bases},
+J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), no.~1, Paper No.~4, \doi{10.1007/s00041-024-10134-7}.
 
 \bibitem{ConwayJones1976}
 J.~H.~Conway and A.~J.~Jones,
@@ -588,7 +596,7 @@ Acta Arith.\ \textbf{30} (1976), no.~3, 229--240.
 \bibitem{GZW2026}
 J.~Gu, L.~Zhou, and Y.~Wang,
 \emph{Principal nonsingularity of the Fourier matrices of orders $70$ and $143$},
-arXiv:2608.17746 (2026).
+arXiv:2608.17746v1 [math.NT] (2026).
 
 \bibitem{Tao2005}
 T.~Tao,
@@ -598,7 +606,7 @@ Math.\ Res.\ Lett.\ \textbf{12} (2005), no.~1, 121--127.
 \bibitem{WangZhang2026}
 Y.~Wang and X.~Zhang,
 \emph{Prime multipliers of order ten: norm spectra, local charts, and selective lifting},
-arXiv:2608.22119 (2026).
+arXiv:2608.22119v1 [math.NT] (2026).
 
 \bibitem{Zhou2025}
 W.~Zhou,

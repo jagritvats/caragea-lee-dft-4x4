@@ -15,6 +15,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \newcommand{\FF}{\mathcal{F}}
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\QQ}{\mathbb{Q}}
@@ -46,13 +47,13 @@
 \begin{document}
 
 \begin{abstract}
-The Caragea--Lee conjecture (2024) asserts that all principal minors of the $N\times N$ discrete Fourier transform matrix $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ are nonzero if and only if $N$ is square-free. Caragea and Lee proved the $2\times 2$ and $3\times 3$ cases. We prove the $4\times 4$ case: for every square-free integer $N\ge 2$, every principal minor of $\FF_N$ of order at most $4$ is nonzero, and hence (by Jacobi complementarity) so is every principal minor of order at least $N-4$. The proof combines three ingredients with the lifting principle of Caragea--Lee--Malikiosis--Pfander in the flag-dependent form of Wang--Zhang:
+Let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier transform matrix. Caragea and Lee (2024) proved that if $N\ge 4$ is not square-free then $\FF_N$ has vanishing principal minors, and conjectured (with Malikiosis and Pfander; see also Cabrelli--Molter--Negreira) that all principal minors of $\FF_N$ are nonzero when $N$ is square-free. They proved this for minors of order $2$ and $3$ (and $N-2$, $N-3$). We prove the $4\times 4$ case: for every square-free integer $N\ge 2$, every principal minor of $\FF_N$ of order at most $4$ is nonzero, and hence (by Jacobi complementarity) so is every principal minor of order at least $N-4$. The proof combines three ingredients with the lifting principle of Caragea--Lee--Malikiosis--Pfander in the flag-dependent form of Wang--Zhang:
 \begin{enumerate}
     \item \emph{A partition observation:} if $N=mp$ with $p\nmid m$ and $|I|\le 5$, all fiber levels $T_r$ with $r\ge 1$ have size at most $2$, so the corresponding reduced minors are units at every prime ideal above $p$; for each $I$ only the top level $T_0=I\bmod m$ has to be controlled, and the prime ideal may be chosen depending on $I$. We include a self-contained proof of the required lifting congruence at every prime above $p$.
     \item \emph{A content bound:} in the normal integral basis $\{\zeta_m^j : j\in(\ZZ/m\ZZ)^\times\}$ of $\ZZ[\zeta_m]$ ($m$ square-free) the coordinates of $\zeta_m^e$ are given by a closed M\"obius formula, and Hadamard's inequality shows that a prime $p$ dividing the content of a nonzero $k\times k$ minor satisfies $p\le k^{k/2}$, i.e.\ $p\le 13$ for $k=4$.
-    \item \emph{A finite certificate:} the remaining cases reduce to divisors of $2310=2\cdot 3\cdot 5\cdot 7\cdot 11$, where an exact integer computation (\texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}, under one second) shows that no prime $p\in\{5,7,11,13\}$ divides the relevant contents; the content spectra were cross-checked by an independent cyclotomic reduction.
+    \item \emph{A finite certificate:} the remaining cases reduce to divisors of $2310=2\cdot 3\cdot 5\cdot 7\cdot 11$, where an exact integer computation (\texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}, under one second) shows that, for each $p\in\{5,7,11,13\}$, $p$ divides no content $c_m(\Delta_m(T))$ with $m\mid\prod_{q<p}q$ and $3\le|T|\le4$; the content spectra were cross-checked by an independent cyclotomic reduction.
 \end{enumerate}
-As further applications we obtain $5\times 5$ results (every $5$-subset with a fiber collision modulo $N/p$, and $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$ for $25$ explicit base moduli $m$), an antipodal block factorization in even orders giving infinite families of nonvanishing minors of orders $5$ to $8$, and, by exhaustive finite-field search combined with the lifting theorem, $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$ and $\mathcal{P}_{\le 14}(165)$, together with explicit first-order lifting obstructions at $N=105$ and $N=210$.
+As further applications we obtain $5\times 5$ results (every $5$-subset with a fiber collision modulo $N/p$, $p$ the largest prime factor of $N$, and $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$ for $25$ explicit base moduli $m$), an antipodal block factorization in even orders giving infinite families of nonvanishing minors of orders $5$ to $8$, and, by exhaustive finite-field search combined with the lifting theorem, $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$ and $\mathcal{P}_{\le 14}(165)$, together with explicit first-order lifting obstructions at $N=105$ and $N=210$.
 \end{abstract}
 
 \maketitle
@@ -62,32 +63,34 @@ As further applications we obtain $5\times 5$ results (every $5$-subset with a f
 \label{sec:intro}
 %======================================================================
 
-Let $N\ge 2$ be an integer, let $\zeta_N = e^{2\pi i/N}$, and let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier transform (DFT) matrix. A classical theorem of Chebotarev (1926; see Tao \cite{Tao2005} for its equivalence to a sharp cyclic-group uncertainty principle) asserts that \emph{every} square submatrix of $\FF_N$ is nonsingular if and only if $N$ is prime. When $N$ is composite, non-principal minors can vanish even for square-free $N$ (for example, at $N=6$). However, motivated by hierarchical exponential Riesz bases, Gabor frames, and finite-dimensional weaving frames, Caragea and Lee \cite{CarageaLee2024} (see also Cabrelli--Molter--Pfander) discovered that restricting to \emph{principal} submatrices $\FF_N[S,S] = (\zeta_N^{jk})_{j,k\in S}$ ($S\subset \ZZ/N\ZZ$) yields a striking number-theoretic dichotomy.
+Let $N\ge 2$ be an integer, let $\zeta_N = e^{2\pi i/N}$, and let $\FF_N = (\zeta_N^{jk})_{0\le j,k<N}$ be the $N\times N$ discrete Fourier transform (DFT) matrix. A classical theorem of Chebotarev (1926; see Tao \cite{Tao2005} for its equivalence to a sharp cyclic-group uncertainty principle) asserts that \emph{every} square submatrix of $\FF_N$ is nonsingular if and only if $N$ is prime. When $N$ is composite, non-principal minors can vanish even for square-free $N$ (for example, at $N=6$). However, motivated by hierarchical Riesz bases of exponentials, Caragea and Lee \cite{CarageaLee2024} (see also Cabrelli--Molter--Negreira \cite{CMN2025}, motivated by weaving Riesz bases) studied \emph{principal} submatrices $\FF_N[S,S] = (\zeta_N^{jk})_{j,k\in S}$ ($S\subset \ZZ/N\ZZ$), which exhibit a striking number-theoretic dichotomy.
 
-For $1\le K\le N$, let $\mathcal{P}_{\le K}(N)$ denote the statement that $\det\FF_N[S,S]\neq 0$ for every nonempty subset $S\subset \ZZ/N\ZZ$ with $|S|\le K$, and let $\mathcal{P}(N) := \mathcal{P}_{\le N}(N)$ denote full principal nonsingularity. Caragea and Lee \cite{CarageaLee2024} proved that if $N\ge 4$ is not square-free, then $\FF_N$ has vanishing principal minors of every order $2\le k\le N-2$, and formulated the following conjecture:
+For $1\le K\le N$, let $\mathcal{P}_{\le K}(N)$ denote the statement that $\det\FF_N[S,S]\neq 0$ for every nonempty subset $S\subset \ZZ/N\ZZ$ with $|S|\le K$, let $\mathcal{P}_{\ge N-K}(N)$ denote the same statement for every $S$ with $N-K\le |S|\le N$, and let $\mathcal{P}(N) := \mathcal{P}_{\le N}(N)$ denote full principal nonsingularity. Caragea and Lee \cite[Thm.~1.2]{CarageaLee2024} proved that if $N\ge 4$ is not square-free, then $\FF_N$ has vanishing principal minors of every order $2\le k\le N-2$, and, with Malikiosis and Pfander, formulated the following conjecture:
 
 \medskip
-\noindent\textbf{Conjecture (Caragea--Lee \cite{CarageaLee2024}).} \emph{All principal minors of $\FF_N$ are nonzero ($\mathcal{P}(N)$ holds) if and only if $N$ is square-free.}
+\noindent\textbf{Conjecture (Caragea--Lee).} \emph{If $N$ is square-free, then all principal minors of $\FF_N$ are nonzero} \cite[Conj.~1.3(b)]{CarageaLee2024}.
 \medskip
+
+\noindent Together with \cite[Thm.~1.2]{CarageaLee2024}, this would give: $\mathcal{P}(N)$ holds if and only if $N$ is square-free.
 
 Over 2024--2026, progress on the Caragea--Lee conjecture has proceeded along two main tracks:
 \begin{itemize}
     \item \emph{Fixed minor sizes across all square-free $N$:} Caragea and Lee \cite{CarageaLee2024} proved $\mathcal{P}_{\le 3}(N)$ (and by Jacobi complementarity, nonvanishing of all $(N-2)\times(N-2)$ and $(N-3)\times(N-3)$ principal minors) for every square-free $N\ge 4$. In the companion note \cite{VatsCompanion2026} we showed that all \emph{non-Sidon} $4\times 4$ principal minors ($|S+S|\le 9$: sets containing a $3$-term arithmetic progression, additive quadruples, or antipodal pairs) are nonzero for every square-free $N\ge 5$, reducing the $4\times 4$ problem to Sidon $4$-sets ($|S+S|=10$). The general $4\times 4$ statement $\mathcal{P}_{\le 4}(N)$ remained open.
-    \item \emph{Finite-characteristic prime-ideal lifting for specific families $N=mp$:} Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ \cite[Thm.~1.4]{CLMP2025}, establishing $\mathcal{P}(N)$ for $N\in\{2p,3p,5p,6p,7p\}$ and, by iterating the lifting, infinite families with any number of prime factors \cite[Thm.~1.5]{CLMP2025}. Gu, Zhou, and Wang \cite{GZW2026} proved $\mathcal{P}(70)$ and $\mathcal{P}(143)$; Wang and Zhang \cite{WangZhang2026} introduced local prime-ideal charts and a flag-selective form of the lifting to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$; and the companion note \cite{VatsCompanion2026} computed the Galois-splitting index $s(m,p) = [G:\langle G^2,-1,p\rangle]$, established $\mathcal{P}(11p)$, $\mathcal{P}(13p)$, $\mathcal{P}(14p)$, $\mathcal{P}(15p)$ outside small explicit sets of norm-bad primes, and gave the first explicit $4$-prime orders $N=1590$ and $N=3{,}000{,}002{,}430$.
+    \item \emph{Finite-characteristic prime-ideal lifting for specific families $N=mp$:} Caragea, Lee, Malikiosis, and Pfander \cite{CLMP2025} introduced prime-ideal lifting from $\FF_m\bmod p$ to $\FF_{mp}$ \cite[Thm.~1.4]{CLMP2025}, establishing $\mathcal{P}(N)$ for $N\in\{2p,3p,5p,6p,7p\}$ \cite[Thm.~1.3]{CLMP2025} and, by iterating the lifting, infinite families with any number of prime factors \cite[Thm.~1.5]{CLMP2025}. Gu, Zhou, and Wang \cite{GZW2026} proved $\mathcal{P}(70)$ and $\mathcal{P}(143)$; Wang and Zhang \cite{WangZhang2026} introduced local prime-ideal charts and a flag-selective form of the lifting to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$; and the companion note \cite{VatsCompanion2026} computed the Galois-splitting index $s(m,p) = [G:\langle G^2,-1,p\rangle]$ with $G=(\ZZ/m\ZZ)^\times$ (the number of symmetry-inequivalent prime ideals above $p$), established $\mathcal{P}(11p)$, $\mathcal{P}(13p)$, $\mathcal{P}(14p)$, $\mathcal{P}(15p)$ outside small explicit sets of exceptional primes, and gave explicit $4$-prime orders ($N=1590$ and $3{,}000{,}002{,}430$); \cite[Thm.~1.5]{CLMP2025} gives $4$-prime families only beyond astronomically large bounds.
 \end{itemize}
 
 \subsection*{Relation to Wang--Zhang and what is new}
-The lifting argument of \cite{CLMP2025} (see \cite[\S5, eq.~(5.11)]{CLMP2025} together with \cite[eq.~(3.5)]{CLMP2025}) controls $\det\FF_{mp}[I,I]$ through the principal minors $\det\FF_m[T_r,T_r]$ of the fiber levels of $I$. Wang and Zhang \cite[Lemma~4.1]{WangZhang2026} (``one-prime flag-selective lifting'') state this at a single prime ideal above $p$, and \cite[Remark~4.2]{WangZhang2026} notes explicitly that this prime ideal may depend on the occupancy flag of $I$. Thus the flag-dependent (``pointwise'') choice of prime ideal used below is \emph{not} new; for completeness, Lemma~\ref{lem:lift} gives a short self-contained proof of the underlying congruence at every prime above $p$. Wang and Zhang use their lemma to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$ \cite[Thm.~1.1]{WangZhang2026}, $\mathcal{P}(10pq)$ for all but finitely many $q$ \cite[Cor.~1.2]{WangZhang2026}, and $\mathcal{P}(310)$; their Section~7 explains why the general square-free case remains difficult. They do not treat $\mathcal{P}_{\le 4}(N)$ for general square-free $N$.
+The lifting argument of \cite{CLMP2025} (see \cite[\S5, eq.~(5.11)]{CLMP2025} together with \cite[eq.~(3.5)]{CLMP2025}) controls $\det\FF_{mp}[I,I]$ through the principal minors $\det\FF_m[T_r,T_r]$ of the fiber levels of $I$. Wang and Zhang \cite[Lemma~4.1]{WangZhang2026} (``one-prime flag-selective lifting'') state this at a single prime ideal above $p$, and \cite[Remark~4.2]{WangZhang2026} notes explicitly that this prime ideal may depend on the occupancy flag of $I$. Thus the flag-dependent (``pointwise'') choice of prime ideal used below is \emph{not} new; for completeness, Lemma~\ref{lem:lift} gives a short self-contained proof of the underlying congruence at every prime above $p$. Wang and Zhang use their lemma to prove $\mathcal{P}(10p)$ for $p\notin\{2,5,11\}$ \cite[Thm.~1.1]{WangZhang2026}, including $\mathcal{P}(310)$ \cite[Prop.~6.1]{WangZhang2026}, and $\mathcal{P}(10pq)$ for all but finitely many $q$ \cite[Cor.~1.2]{WangZhang2026}; their Section~7 explains why the general square-free case remains difficult. They do not treat $\mathcal{P}_{\le 4}(N)$ for general square-free $N$.
 
-The contribution of this paper is the observation that, for minors of order at most $4$ (and $5$), the flag-dependent lifting can be closed uniformly in $N$ by combining three ingredients: (i) the partition bound $|T_r|\le 2$ for $r\ge 1$ (Lemma~\ref{lem:partition}), which makes every factor except the top level a unit at every prime ideal; (ii) the normal-basis content formula and Hadamard bound (Theorem~\ref{thm:mobius}), which leave only the primes $p\le 13$; and (iii) a finite exact computation on the divisors of $2310$ (Theorem~\ref{thm:4x4-full}). In this sense Theorem~\ref{thm:4x4-full} is close to a corollary of \cite[Lemma~4.1, Remark~4.2]{WangZhang2026} plus a finite computation; the point is that the finite computation suffices for all square-free $N$.
+The contribution of this paper is the observation that, for minors of order at most $4$ (and partially $5$), the flag-dependent lifting can be closed uniformly in $N$ by combining three ingredients: (i) the partition bound $|T_r|\le 2$ for $r\ge 1$ (Lemma~\ref{lem:partition}), which makes every factor except the top level a unit at every prime ideal; (ii) the normal-basis content formula and Hadamard bound (Theorem~\ref{thm:mobius}), which leave only the primes $p\le 13$; and (iii) a finite exact computation on the divisors of $2310$ (Theorem~\ref{thm:4x4-full}). The modulus $2310$ suffices because $p$ is taken to be the largest prime factor of $N$, so $m=N/p$ divides $\prod_{q<p}q$, and the Hadamard bound leaves only $p\le 13$, so $m\mid 2310$. In this sense Theorem~\ref{thm:4x4-full} is close to a corollary of \cite[Lemma~4.1, Remark~4.2]{WangZhang2026} plus a finite computation; the point is that the finite computation suffices for all square-free $N$.
 
 \subsection*{Summary of results}
 
 \begin{enumerate}
     \item \textbf{Lemma~\ref{lem:lift} and Theorem~\ref{thm:pointwise} (Lifting for $|I|\le 5$):} For $I\subset\ZZ/(mp)\ZZ$ with $|I|\le 5$, the fiber levels satisfy $|T_r|\le 2$ for all $r\ge 1$, and $\det\FF_{mp}[I,I]\neq 0$ whenever $\Delta_m(T_0) = \det\FF_m(\zeta_m)[T_0,T_0] \notin p\ZZ[\zeta_m]$, where $T_0 = I\bmod m$.
-    \item \textbf{Theorem~\ref{thm:mobius} (Normal-basis M\"obius coordinates and Hadamard threshold):} In the normal integral $\ZZ$-basis $\BB_m = \{\zeta_m^j : j\in(\ZZ/m\ZZ)^\times\}$ of $\ZZ[\zeta_m]$ for square-free $m$, the $j$-th integer coordinate of $\Delta = \sum_{s=1}^M c_s\zeta_m^{e_s}$ is
+    \item \textbf{Theorem~\ref{thm:mobius} (Normal-basis M\"obius coordinates and Hadamard threshold):} In the normal integral $\ZZ$-basis $\BB_m = \{\zeta_m^j : j\in(\ZZ/m\ZZ)^\times\}$ of $\ZZ[\zeta_m]$ for square-free $m$, the $j$-th integer coordinate of $\Delta = \sum_{s=1}^{\ell} c_s\zeta_m^{e_s}$ is
     \[
-    \coord_j(\Delta) = \sum_{\substack{1\le s\le M \\ m\mid e_s(e_s-j)}} c_s\,\mu\bigl(\gcd(e_s,m)\bigr) \in \ZZ,
+    \coord_j(\Delta) = \sum_{\substack{1\le s\le \ell \\ m\mid e_s(e_s-j)}} c_s\,\mu\bigl(\gcd(e_s,m)\bigr) \in \ZZ,
     \]
     the cyclotomic content $c_m(\Delta) = \gcd_{j} |\coord_j(\Delta)|$ is invariant under divisor scaling ($c_m(\Delta_m(T_0)) = c_M(\Delta_M(\frac{M}{m}T_0))$ for $m\mid M$), and if $\Delta_m(T_0)\neq 0$ then every prime $p\mid c_m(\Delta_m(T_0))$ satisfies $p \le |T_0|^{|T_0|/2}$.
     \item \textbf{Theorem~\ref{thm:4x4-full} ($4\times 4$ case of the conjecture):} For every square-free integer $N\ge 2$, $\mathcal{P}_{\le 4}(N)$ holds; for $N\ge 4$ also every principal minor of order $\ge N-4$ is nonzero.
@@ -99,7 +102,7 @@ The contribution of this paper is the observation that, for minors of order at m
         \det\FF_{2m}[S,S] = (-2)^r\,\det\FF_{2m}[A\cup B, A\cup B]\cdot \det\FF_{2m}[A,A],
         \]
         which with Theorem~\ref{thm:4x4-full} gives nonvanishing for infinite families of principal minors of orders $5$ to $8$ in every even square-free order.
-        \item[(c)] Whenever $\mathcal{P}_{\le 5}(m)$ holds, $\mathcal{P}_{\le 5}(mp)$ holds for all primes $p\ge 59$; an exact content computation gives $\mathcal{P}_{\le 5}(mp)$ and $\mathcal{P}_{\ge mp-5}(mp)$ for \emph{all} primes $p\nmid m$ for the $25$ square-free base moduli $m\in\{6,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 17,\allowbreak 19,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 26,\allowbreak 30,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 38,\allowbreak 39,\allowbreak 42,\allowbreak 55,\allowbreak 66,\allowbreak 70,\allowbreak 77,\allowbreak 105,\allowbreak 110\}$.
+        \item[(c)] Whenever $\mathcal{P}_{\le 5}(m)$ holds, $\mathcal{P}_{\le 5}(mp)$ holds for all primes $p\ge 59$ with $p\nmid m$; an exact content computation gives $\mathcal{P}_{\le 5}(mp)$ and $\mathcal{P}_{\ge mp-5}(mp)$ for \emph{all} primes $p\nmid m$ for the $25$ square-free base moduli $m\in\{6,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 17,\allowbreak 19,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 26,\allowbreak 30,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 38,\allowbreak 39,\allowbreak 42,\allowbreak 55,\allowbreak 66,\allowbreak 70,\allowbreak 77,\allowbreak 105,\allowbreak 110\}$.
     \end{enumerate}
     \item \textbf{Theorem~\ref{thm:3prime-orders} (Applications of the lifting theorem by exhaustive search):} $\mathcal{P}(357)$, $\mathcal{P}(483)$, $\mathcal{P}(777)$, $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$, and explicit singular witnesses showing that every first-order lifting direction fails for $N=105$ and $N=210$.
 \end{enumerate}
@@ -197,11 +200,11 @@ Let $m\ge 2$ be square-free, let $p\nmid m$ be prime, and let $I\subset\ZZ/(mp)\
     \item If $|T_0|\le 2$, then $\det\FF_{mp}[I,I]\neq 0$.
     \item If $3\le |T_0|\le \min(|I|,m)$ and $\Delta_m(T_0) \notin p\ZZ[\zeta_m]$, then there exists a prime ideal $\pp_{T_0}\mid p$ of $\ZZ[\zeta_m]$ such that $\det\FF_m(\omega_{\pp_{T_0}})[T_0,T_0]\not\equiv 0\pmod{\pp_{T_0}}$, and consequently $\det\FF_{mp}[I,I]\neq 0$.
 \end{enumerate}
-In particular, for $K\in\{4,5\}$, if $\mathcal{P}_{\le K}(m)$ holds and $\Delta_m(T_0)\notin p\ZZ[\zeta_m]$ for every $T_0\subset\ZZ/m\ZZ$ with $3\le |T_0|\le \min(K,m)$, then $\mathcal{P}_{\le K}(mp)$ (and by Jacobi complementarity $\mathcal{P}_{\ge mp-K}(mp)$) holds.
+In particular, for $K\in\{4,5\}$, if $\Delta_m(T_0)\notin p\ZZ[\zeta_m]$ for every $T_0\subset\ZZ/m\ZZ$ with $3\le |T_0|\le \min(K,m)$, then $\mathcal{P}_{\le K}(mp)$ (and by Jacobi complementarity $\mathcal{P}_{\ge mp-K}(mp)$) holds. (This hypothesis already implies $\Delta_m(T_0)\neq 0$ for these $T_0$, so $\mathcal{P}_{\le K}(m)$ need not be assumed separately.)
 \end{theorem}
 
 \begin{proof}
-Part~1 follows immediately from Lemma~\ref{lem:partition}(ii) applied to $T_0$ when $|T_0|\le 2$.
+Part~1 follows from the argument of Lemma~\ref{lem:partition}(ii), applied to $T_0$ (which has $|T_0|\le 2$), together with \eqref{eq:single-top-factor}.
 
 For Part~2, let $P_{T_0}(X) := \det(X^{ab})_{a,b\in T_0} \in \ZZ[X]$. In the finite field $\OO_m/\pp$ of characteristic $p$, we have $\omega_\pp^p = (\zeta_m^{p^{-1}})^p = \zeta_m \bmod\pp$. Because $P_{T_0}(X)$ has integer coefficients, the Frobenius automorphism $z\mapsto z^p$ on $\OO_m/\pp$ satisfies
 \[
@@ -245,10 +248,10 @@ Let $m\ge 2$ be a square-free integer.
     0 & \text{otherwise},
     \end{cases}
     \end{equation}
-    where $\mu$ is the classical M\"obius function. Consequently, for any linear combination $\Delta = \sum_{s=1}^M c_s \zeta_m^{e_s} \in \ZZ[\zeta_m]$ ($c_s\in\ZZ$), its $j$-th integer coordinate in $\BB_m$ is
+    where $\mu$ is the classical M\"obius function. Consequently, for any linear combination $\Delta = \sum_{s=1}^{\ell} c_s \zeta_m^{e_s} \in \ZZ[\zeta_m]$ ($c_s\in\ZZ$), its $j$-th integer coordinate in $\BB_m$ is
     \begin{equation}
     \label{eq:mobius-coord}
-    \coord_j(\Delta) = \sum_{\substack{1\le s\le M \\ m\mid e_s(e_s-j)}} c_s\,\mu\bigl(\gcd(e_s,m)\bigr) \in \ZZ,
+    \coord_j(\Delta) = \sum_{\substack{1\le s\le \ell \\ m\mid e_s(e_s-j)}} c_s\,\mu\bigl(\gcd(e_s,m)\bigr) \in \ZZ,
     \end{equation}
     and $\Delta \in p\ZZ[\zeta_m]$ if and only if $p$ divides the cyclotomic content
     \[
@@ -274,17 +277,17 @@ Let $m\ge 2$ be a square-free integer.
 \end{theorem}
 
 \begin{proof}
-(1) Write $m = q_1\cdots q_k$ as a product of distinct primes, and set $m_i = m/q_i$. For each $q_i$, $\Phi_{q_i}(x) = 1+x+\dots+x^{q_i-1}$, so $1 = -\sum_{u=1}^{q_i-1} \zeta_{q_i}^u$ and $\BB_{q_i} = \{\zeta_{q_i}^u : 1\le u\le q_i-1\}$ is a $\ZZ$-basis of $\ZZ[\zeta_{q_i}]$. Since $q_1,\dots,q_k$ are pairwise coprime, $\ZZ[\zeta_m] \cong \bigotimes_{i=1}^k \ZZ[\zeta_{q_i}]$ via $\zeta_{q_i} = \zeta_m^{m_i}$. By the Chinese Remainder Theorem, as $(u_1,\dots,u_k)$ ranges over $\prod_{i=1}^k (\ZZ/q_i\ZZ)^\times$, the exponent $j \equiv \sum_{i=1}^k u_i m_i \pmod m$ ranges bijectively over $(\ZZ/m\ZZ)^\times$, so $\bigotimes_{i=1}^k \BB_{q_i} = \BB_m$ is a $\ZZ$-basis of $\ZZ[\zeta_m]$.
+(1) Write $m = q_1\cdots q_\nu$ as a product of $\nu=\nu(m)$ distinct primes (throughout, $\nu(n)$ denotes the number of distinct prime factors of $n$), and set $m_i = m/q_i$. For each $q_i$, $\Phi_{q_i}(x) = 1+x+\dots+x^{q_i-1}$, so $1 = -\sum_{u=1}^{q_i-1} \zeta_{q_i}^u$ and $\BB_{q_i} = \{\zeta_{q_i}^u : 1\le u\le q_i-1\}$ is a $\ZZ$-basis of $\ZZ[\zeta_{q_i}]$. Since $q_1,\dots,q_\nu$ are pairwise coprime, $\ZZ[\zeta_m] \cong \bigotimes_{i=1}^\nu \ZZ[\zeta_{q_i}]$ via $\zeta_{q_i} = \zeta_m^{m_i}$. By the Chinese Remainder Theorem, as $(u_1,\dots,u_\nu)$ ranges over $\prod_{i=1}^\nu (\ZZ/q_i\ZZ)^\times$, the exponent $j \equiv \sum_{i=1}^\nu u_i m_i \pmod m$ ranges bijectively over $(\ZZ/m\ZZ)^\times$, so $\bigotimes_{i=1}^\nu \BB_{q_i} = \BB_m$ is a $\ZZ$-basis of $\ZZ[\zeta_m]$.
 
-For any $e\in\ZZ/m\ZZ$, write $e \equiv \sum_{i=1}^k e_i m_i \pmod m$, so $\zeta_m^e = \prod_{i=1}^k \zeta_{q_i}^{e_i}$. Since $\gcd(m_i,q_i)=1$, we have $q_i\mid e_i \iff q_i\mid e$, and $e_i\equiv u_i\pmod{q_i} \iff e\equiv j\pmod{q_i}$. In $\BB_{q_i}$, the $u_i$-th coordinate of $\zeta_{q_i}^{e_i}$ is $-1$ if $q_i\mid e$, $+1$ if $q_i\nmid e$ and $e\equiv j\pmod{q_i}$, and $0$ otherwise. Multiplying across $i=1,\dots,k$, the $j$-th coordinate of $\zeta_m^e$ in $\BB_m$ is nonzero if and only if for every $i\in\{1,\dots,k\}$, either $q_i\mid e$ or $q_i\mid (e-j)$, which since $m$ is square-free is equivalent to $m\mid e(e-j)$. When this holds, the product of $(-1)$ over the primes $q_i\mid \gcd(e,m)$ and $(+1)$ over the remaining primes is $(-1)^{\omega(\gcd(e,m))} = \mu(\gcd(e,m))$, establishing \eqref{eq:single-mobius} and \eqref{eq:mobius-coord}.
+For any $e\in\ZZ/m\ZZ$, write $e \equiv \sum_{i=1}^\nu e_i m_i \pmod m$, so $\zeta_m^e = \prod_{i=1}^\nu \zeta_{q_i}^{e_i}$. Since $\gcd(m_i,q_i)=1$, we have $q_i\mid e_i \iff q_i\mid e$, and $e_i\equiv u_i\pmod{q_i} \iff e\equiv j\pmod{q_i}$. In $\BB_{q_i}$, the $u_i$-th coordinate of $\zeta_{q_i}^{e_i}$ is $-1$ if $q_i\mid e$, $+1$ if $q_i\nmid e$ and $e\equiv j\pmod{q_i}$, and $0$ otherwise. Multiplying across $i=1,\dots,\nu$, the $j$-th coordinate of $\zeta_m^e$ in $\BB_m$ is nonzero if and only if for every $i\in\{1,\dots,\nu\}$, either $q_i\mid e$ or $q_i\mid (e-j)$, which since $m$ is square-free is equivalent to $m\mid e(e-j)$. When this holds, the product of $(-1)$ over the primes $q_i\mid \gcd(e,m)$ and $(+1)$ over the remaining primes is $(-1)^{\nu(\gcd(e,m))} = \mu(\gcd(e,m))$, establishing \eqref{eq:single-mobius} and \eqref{eq:mobius-coord}.
 
-(2) For $m\mid M$ square-free with $d=M/m$, the $(dx,dy)$ entry of $\FF_M(\zeta_M)$ is $\zeta_M^{d^2 xy} = (\zeta_m^d)^{xy}$. Since $\gcd(d,m)=1$, $\sigma_d : \zeta_m\mapsto \zeta_m^d$ belongs to $\Gal(\QQ(\zeta_m)/\QQ)$ and permutes the normal basis $\BB_m$ bijectively, so $c_m(\Delta_m(T_0)) = c_m(\sigma_d(\Delta_m(T_0)))$. Furthermore, $\ZZ[\zeta_M] \cong \ZZ[\zeta_m]\otimes_\ZZ \ZZ[\zeta_d]$ where $1 = \zeta_d^0 = (-1)^{\omega(d)}\sum_{u\in(\ZZ/d\ZZ)^\times} \zeta_d^u$ has all coordinates $\pm 1$ in $\BB_d$, so the coordinates of $\Delta_M(dT_0) = \sigma_d(\Delta_m(T_0))\otimes 1$ in $\BB_M = \BB_m\otimes\BB_d$ are up to sign identical to those of $\sigma_d(\Delta_m(T_0))$ in $\BB_m$, yielding \eqref{eq:galois-embed}.
+(2) For $m\mid M$ square-free with $d=M/m$, the $(dx,dy)$ entry of $\FF_M(\zeta_M)$ is $\zeta_M^{d^2 xy} = (\zeta_m^d)^{xy}$. Since $\gcd(d,m)=1$, $\sigma_d : \zeta_m\mapsto \zeta_m^d$ belongs to $\Gal(\QQ(\zeta_m)/\QQ)$ and permutes the normal basis $\BB_m$ bijectively, so $c_m(\Delta_m(T_0)) = c_m(\sigma_d(\Delta_m(T_0)))$. Furthermore, $\ZZ[\zeta_M] \cong \ZZ[\zeta_m]\otimes_\ZZ \ZZ[\zeta_d]$ where $1 = \zeta_d^0 = (-1)^{\nu(d)}\sum_{u\in(\ZZ/d\ZZ)^\times} \zeta_d^u$ has all coordinates $\pm 1$ in $\BB_d$, so the coordinates of $\Delta_M(dT_0) = \sigma_d(\Delta_m(T_0))\otimes 1$ in $\BB_M = \BB_m\otimes\BB_d$ are up to sign identical to those of $\sigma_d(\Delta_m(T_0))$ in $\BB_m$, yielding \eqref{eq:galois-embed}.
 
 (3) Suppose $p\mid c_m(\Delta_m(T_0))$ with $\Delta_m(T_0)\neq 0$. Then $\beta := \frac{1}{p}\Delta_m(T_0) \in \ZZ[\zeta_m]$ is a nonzero algebraic integer, so its field norm satisfies $|N_{\QQ(\zeta_m)/\QQ}(\beta)| \ge 1$. Hence there exists at least one embedding $\sigma : \QQ(\zeta_m)\hookrightarrow\CC$ with $|\sigma(\beta)|\ge 1$, giving $p \le p|\sigma(\beta)| = |\sigma(\Delta_m(T_0))|$. Since $\sigma(\FF_m(\zeta_m)[T_0,T_0])$ is a $k\times k$ complex matrix whose entries all have modulus $1$, each column has Euclidean norm $\sqrt{k}$, and Hadamard's determinant inequality yields $|\sigma(\Delta_m(T_0))| \le (\sqrt{k})^k = k^{k/2}$.
 \end{proof}
 
 %======================================================================
-\section{The $4\times 4$ Case of the Caragea--Lee Conjecture}
+\section{The \texorpdfstring{$4\times 4$}{4x4} Case of the Caragea--Lee Conjecture}
 \label{sec:4x4}
 %======================================================================
 
@@ -292,7 +295,7 @@ We now combine Theorem~\ref{thm:pointwise} and Theorem~\ref{thm:mobius} to settl
 \[
 C_k(m) := \operatorname{lcm}\bigl\{\, c_m\bigl(\Delta_m(T)\bigr) : T\subset\ZZ/m\ZZ,\ 3\le |T|\le \min(k,m) \,\bigr\}\qquad(\text{and } C_k(m):=1 \text{ if } m<3),
 \]
-so that a prime $p$ divides none of the contents $c_m(\Delta_m(T))$ with $3\le|T|\le k$ if and only if $p\nmid C_k(m)$. The finite computation uses the following normal form.
+so that a prime $p$ divides none of the contents $c_m(\Delta_m(T))$ with $3\le|T|\le k$ if and only if $p\nmid C_k(m)$. When the modulus $m$ is clear from context we abbreviate $c_k(T_0) := c_m(\Delta_m(T_0))$ for a $k$-subset $T_0\subset\ZZ/m\ZZ$; thus $c_3$, $c_4$, $c_5$ denote the contents of $3\times 3$, $4\times 4$, $5\times 5$ principal minors of $\FF_m$. The finite computation uses the following normal form.
 
 \begin{lemma}[Canonical form of $k$-subsets]
 \label{lem:canonical}
@@ -317,11 +320,11 @@ For every square-free integer $N\ge 2$, $\mathcal{P}_{\le 4}(N)$ holds: every pr
 \end{theorem}
 
 \begin{proof}
-We proceed by induction on the number of prime factors $\omega(N)$ of $N$.
+We proceed by induction on the number $\nu(N)$ of prime factors of $N$.
 
-\emph{Base cases:} When $\omega(N)=1$ ($N=p$ prime), $\mathcal{P}(p)$ holds by Chebotarev's theorem \cite{Tao2005}. When $N=6=2\cdot 3$, $\mathcal{P}_{\le 3}(6)$ holds by Caragea--Lee \cite{CarageaLee2024}, and any $4\times 4$ principal minor of $\FF_6$ is nonzero by Jacobi complementarity from its $2\times 2$ complementary minor.
+\emph{Base cases:} When $\nu(N)=1$ ($N=p$ prime), $\mathcal{P}(p)$ holds by Chebotarev's theorem \cite{Tao2005}. When $N=6=2\cdot 3$, $\mathcal{P}_{\le 3}(6)$ holds by Caragea--Lee \cite{CarageaLee2024}, and any $4\times 4$ principal minor of $\FF_6$ is nonzero by Jacobi complementarity from its $2\times 2$ complementary minor. (This base case is not actually needed: for $N=6$, $m=2$, every $T_0\subset\ZZ/2\ZZ$ has $|T_0|\le 2$, and Theorem~\ref{thm:pointwise}(1) applies.)
 
-\emph{Inductive step:} Let $N>6$ be a composite square-free integer ($\omega(N)\ge 2$), and assume $\mathcal{P}_{\le 4}(m)$ holds for all square-free $m$ with $\omega(m) < \omega(N)$. Let $p$ be the \emph{largest prime factor} of $N$, and write $N = m\cdot p$ with $m = N/p \ge 2$. Because $N>6$ is square-free, its largest prime factor satisfies $p\ge 5$, and every prime factor $q\mid m$ satisfies $q < p$.
+\emph{Inductive step:} Let $N>6$ be a composite square-free integer ($\nu(N)\ge 2$), and assume $\mathcal{P}_{\le 4}(m)$ holds for all square-free $m$ with $\nu(m) < \nu(N)$. Let $p$ be the \emph{largest prime factor} of $N$, and write $N = m\cdot p$ with $m = N/p \ge 2$. Because $N>6$ is square-free, its largest prime factor satisfies $p\ge 5$, and every prime factor $q\mid m$ satisfies $q < p$.
 
 By the inductive hypothesis, $\mathcal{P}_{\le 4}(m)$ holds, so $\Delta_m(T_0) = \det\FF_m(\zeta_m)[T_0,T_0] \neq 0$ for every nonempty subset $T_0\subset\ZZ/m\ZZ$ with $|T_0|\le \min(4,m)$. By Theorem~\ref{thm:pointwise} (with $K=4$), to establish $\mathcal{P}_{\le 4}(mp)$ it suffices to verify that $\Delta_m(T_0)\notin p\ZZ[\zeta_m]$ (i.e., $p\nmid c_m(\Delta_m(T_0))$) for every subset $T_0\subset\ZZ/m\ZZ$ of size $|T_0|\in\{3,4\}$.
 \begin{itemize}
@@ -337,7 +340,7 @@ By the inductive hypothesis, $\mathcal{P}_{\le 4}(m)$ holds, so $\Delta_m(T_0) =
     \end{cases}
     \]
     Note that $M_5\mid M_7\mid M_{11}\mid M_{13} = 2310$. By Theorem~\ref{thm:mobius}(2), for every divisor $m\mid M_p$ and every $T_0\subset\ZZ/m\ZZ$, $c_m(\Delta_m(T_0)) = c_{M_p}(\Delta_{M_p}(\frac{M_p}{m}T_0))$. By Lemma~\ref{lem:canonical}, every $3$-element or $4$-element subset of $\ZZ/M_p\ZZ$ has the same content as one of the sets $\{0,a,b\}$ or $\{0,a,b,c\}$ enumerated above.
-    Evaluating \eqref{eq:mobius-coord} on all of these sets for the four primorials $M_p\in\{6,30,210,2310\}$ (\texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}, under one second; see Table~\ref{tab:4x4-contents}) yields the exact content sets below. These spectra were reproduced by an independent computation (\texttt{crosscheck\_\allowbreak{}content\_\allowbreak{}spectra.py}) that expands each determinant by the Leibniz formula, reduces it modulo $\Phi_M(x)$ with exact polynomial arithmetic, and takes the gcd of the power-basis coefficients, without using \eqref{eq:mobius-coord} or the hand-expanded $4\times4$ determinant: exhaustively over all $3$- and $4$-subsets for $M\in\{6,30\}$, over all canonical sets (plus $5\times 10^4$ random $4$-subsets) for $M=210$, and over all canonical sets for $M=2310$.
+    Writing $\Delta$ as $\sum_s c_s\zeta_{M_p}^{e_s}$ via the $24$ Leibniz terms of the $4\times 4$ determinant ($17$ distinct exponents when $0\in T$) and evaluating \eqref{eq:mobius-coord} on all of these sets for the four primorials $M_p\in\{6,30,210,2310\}$ (\texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}, under one second; see Table~\ref{tab:4x4-contents}) yields the exact content sets below. These spectra were reproduced by an independent computation (\texttt{crosscheck\_\allowbreak{}content\_\allowbreak{}spectra.py}) that expands each determinant by the Leibniz formula, reduces it modulo $\Phi_M(x)$ with exact polynomial arithmetic, and takes the gcd of the power-basis coefficients, without using \eqref{eq:mobius-coord} or the hand-expanded $4\times4$ determinant: exhaustively over all $3$- and $4$-subsets for $M\in\{6,30\}$, over all canonical sets (plus $5\times 10^4$ random $4$-subsets) for $M=210$, and, when run with \texttt{-{}-full-2310}, over all canonical sets for $M=2310$ (by default a random sample).
     \begin{enumerate}
         \item[(a)] For $|T_0|=3$ on $M_{13}=2310$ (hence for every divisor $m\mid 2310$):
         \[
@@ -351,15 +354,26 @@ By the inductive hypothesis, $\mathcal{P}_{\le 4}(m)$ holds, so $\Delta_m(T_0) =
         M_{11} = 210 &:\quad c_{210}\bigl(\Delta_{210}(T_0)\bigr) \in \{1,2,3,4,5,6,7,12\} \quad (11\nmid c_{210}), \\
         M_{13} = 2310 &:\quad c_{2310}\bigl(\Delta_{2310}(T_0)\bigr) \in \{1,2,3,4,5,6,7,12\} \quad (13\nmid c_{2310}).
         \end{align*}
-        (Moreover, for every Sidon $4$-set $T_0\subset\ZZ/m\ZZ$ across all $32$ divisors $m\mid 2310$, $c_m(\Delta_m(T_0)) = 1$ identically.)
+        (Moreover, for every Sidon $4$-set $T_0\subset\ZZ/m\ZZ$ for every divisor $m\ge 4$ of $2310$, $c_m(\Delta_m(T_0)) = 1$ identically.)
     \end{enumerate}
 \end{itemize}
 Thus $p\nmid c_m(\Delta_m(T_0))$ in all cases, completing the induction.
 \end{proof}
 
+The inductive step proves more than the nonvanishing of minors; we record it for Section~\ref{sec:5x5}.
+
+\begin{corollary}
+\label{cor:pmax}
+Let $N\ge 6$ be a composite square-free integer, let $p=p_{\max}(N)$ be its largest prime factor, and let $m=N/p$. Then $p\nmid c_m(\Delta_m(T))$ for every $T\subset\ZZ/m\ZZ$ with $3\le|T|\le 4$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:4x4-full}, $\mathcal{P}_{\le 4}(m)$ holds, so Cases~1 and~2 of the inductive step apply verbatim to $N=mp$ (for $m<3$ there is no such $T$).
+\end{proof}
+
 \begin{table}[ht]
 \centering
-\caption{Exact normal-basis content spectra for $3\times 3$ and $4\times 4$ principal minors across the four primorials $M_p = \prod_{q<p} q$ ($p\in\{5,7,11,13\}$), certifying $p\nmid c_{M_p}(\Delta_{M_p}(T_0))$ for all $T_0\subset\ZZ/M_p\ZZ$.}
+\caption{Exact normal-basis content spectra for $3\times 3$ and $4\times 4$ principal minors across the four primorials $M_p = \prod_{q<p} q$ ($p\in\{5,7,11,13\}$), certifying $p\nmid c_{M_p}(\Delta_{M_p}(T_0))$ for all $T_0\subset\ZZ/M_p\ZZ$ with $|T_0|\in\{3,4\}$. Here $c_k(T_0) := c_m(\Delta_m(T_0))$ for $|T_0|=k$.}
 \label{tab:4x4-contents}
 \small
 \begin{tabular}{@{}rrrcclcc@{}}
@@ -375,22 +389,22 @@ $13$ & $2310$ & $480$ & $7{,}439{,}227$ & $\{1,2,3\}$ & $\{1,2,3,4,5,6,7,12\}$ &
 \end{table}
 
 %======================================================================
-\section{Universal $5\times 5$ Fiber-Collision Theorem, Antipodal Block-Factorization Hierarchy, and $5\times 5$ Infinite Families}
+\section{\texorpdfstring{$5\times 5$}{5x5} Consequences and an Antipodal Block Factorization}
 \label{sec:5x5}
 %======================================================================
 
 With $\mathcal{P}_{\le 4}(N)$ established for every square-free $N\ge 2$, Theorem~\ref{thm:pointwise} ($K=5$) and Theorem~\ref{thm:4x4-full} give three consequences for $5\times 5$ through $8\times 8$ principal minors.
 
-\begin{theorem}[$5\times 5$ Lifting Theorems and Even Square-Free Antipodal Block-Factorization]
+\begin{theorem}[$5\times 5$ consequences and antipodal block factorization]
 \label{thm:5x5-suite}
 \leavevmode
 \begin{enumerate}
-    \item \emph{(Universal $5\times 5$ Fiber-Collision Theorem):} Let $N\ge 6$ be any composite square-free integer, let $p$ be the largest prime factor of $N$, and let $m = N/p$. Then for \emph{every} $5$-element subset $I\subset\ZZ/N\ZZ$ that has at least one fiber collision modulo $m$ (i.e., $|I\bmod m|\le 4$, or equivalently $m\mid (x-y)$ for some distinct $x,y\in I$),
+    \item \emph{(Fiber-colliding $5$-sets):} Let $N\ge 6$ be any composite square-free integer, let $p$ be the largest prime factor of $N$, and let $m = N/p$. Then for \emph{every} $5$-element subset $I\subset\ZZ/N\ZZ$ that has at least one fiber collision modulo $m$ (i.e., $|I\bmod m|\le 4$, or equivalently $m\mid (x-y)$ for some distinct $x,y\in I$),
     \[
     \det\FF_N[I,I] \neq 0.
     \]
     More generally, the same holds for any prime divisor $p\mid N$ with $p\ge 17$ (or any $p\mid N$ with $p\nmid C_4(N/p)$, where $C_4$ is defined in Section~\ref{sec:4x4}) whenever $|I\bmod (N/p)|\le 4$.
-    \item \emph{(Even Square-Free Antipodal Block-Factorization Hierarchy up to $8\times 8$):} Let $N = 2m\ge 6$ be any even square-free integer (so $m\ge 3$ is odd and square-free), and let
+    \item \emph{(Antipodal block factorization in even orders):} Let $N = 2m\ge 6$ be any even square-free integer (so $m\ge 3$ is odd and square-free), and let
     \[
     S = \bigl(A \cup (A+m)\bigr) \sqcup B \subset \ZZ/2m\ZZ
     \]
@@ -399,14 +413,14 @@ With $\mathcal{P}_{\le 4}(N)$ established for every square-free $N\ge 2$, Theore
     \label{eq:antipodal-block}
     \det\FF_{2m}[S,S] = (-2)^r \, \det\FF_{2m}[A\cup B, A\cup B] \cdot \det\FF_{2m}[A,A].
     \end{equation}
-    Consequently, by Theorem~\ref{thm:4x4-full}, $\det\FF_{2m}[S,S]\neq 0$ holds for \emph{every} even square-free $N=2m\ge 6$ whenever $r+s\le 4$, resolving the following infinite families of principal minors of orders $5$ through $8$:
+    Consequently, by Theorem~\ref{thm:4x4-full}, $\det\FF_{2m}[S,S]\neq 0$ holds for \emph{every} even square-free $N=2m\ge 6$ whenever $r+s\le 4$, which covers the following infinite families of principal minors of orders $5$ through $8$:
     \begin{itemize}
         \item \emph{Order $5$ ($2r+s=5$):} $r=1, s=3$ (one antipodal pair plus three elements of matching parity), and $r=2, s=1$ (\emph{any} $5$-element subset containing two antipodal pairs $\{x,x+m,y,y+m,z\}$ for arbitrary $z\in\ZZ/2m\ZZ$, since a singleton $B=\{z\}$ automatically has monochromatic parity);
         \item \emph{Order $6$ ($2r+s=6$):} $r=2, s=2$ (two antipodal pairs plus two elements of matching parity), and $r=3, s=0$ (\emph{any} union of three antipodal pairs);
         \item \emph{Order $7$ ($2r+s=7$):} $r=3, s=1$ (\emph{any} $7$-element subset containing three antipodal pairs $\{x,x+m,y,y+m,z,z+m,w\}$ for arbitrary $w\in\ZZ/2m\ZZ$);
         \item \emph{Order $8$ ($2r+s=8$):} $r=4, s=0$ (\emph{any} union of four antipodal pairs).
     \end{itemize}
-    \item \emph{(Large prime factors and $25$ infinite $5\times 5$ families):} For any square-free $m\ge 5$ satisfying $\mathcal{P}_{\le 5}(m)$ and \emph{every} prime $p\ge 59$, $\mathcal{P}_{\le 5}(mp)$ holds. Furthermore, exact normal-basis M\"obius content verification (\texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}, \texttt{audit\_\allowbreak{}all.py}, Table~\ref{tab:5x5-contents}) proves that $\mathcal{P}_{\le 5}(m)$ holds and no prime $p\nmid m$ (outside $p=3$ for $10\mid m$, where $3m=(3m/5)\cdot 5$ is covered by $m'\in\{6,42,66\}$) divides $c_3(T_0)$, $c_4(T_0)$, or $c_5(T_0)$ for all $25$ square-free base moduli ($5$ prime and $20$ composite)
+    \item \emph{(Large prime factors and $25$ infinite $5\times 5$ families):} For any square-free $m\ge 5$ satisfying $\mathcal{P}_{\le 5}(m)$ and \emph{every} prime $p\ge 59$ with $p\nmid m$, $\mathcal{P}_{\le 5}(mp)$ holds. Furthermore, exact normal-basis M\"obius content verification (\texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}, \texttt{audit\_\allowbreak{}all.py}, Table~\ref{tab:5x5-contents}) proves that $\mathcal{P}_{\le 5}(m)$ holds and no prime $p\nmid m$ (outside $p=3$ for $10\mid m$, where $3m=(3m/5)\cdot 5$ is covered by $m'\in\{6,42,66\}$) divides $c_3(T_0)$, $c_4(T_0)$, or $c_5(T_0)$ for all $25$ square-free base moduli ($5$ prime and $20$ composite)
     \[
     m \in \{6,10,11,13,14,15,17,19,21,22,23,26,30,33,34,35,38,39,42,55,66,70,77,105,110\}.
     \]
@@ -415,7 +429,7 @@ With $\mathcal{P}_{\le 4}(N)$ established for every square-free $N\ge 2$, Theore
 \end{theorem}
 
 \begin{proof}
-(1) For $|I|=5$ with $|I\bmod m|\le 4$, the top fiber $T_0 = I\bmod m\subset\ZZ/m\ZZ$ satisfies $1\le |T_0|\le 4$. By Theorem~\ref{thm:4x4-full} and its proof, $\Delta_m(T_0)\neq 0$ and $p\nmid c_m(\Delta_m(T_0))$ whenever $p$ is the largest prime factor of $N=mp$ (or $p\ge 17$, or $p\nmid C_4(m)$, with $C_4$ as defined in Section~\ref{sec:4x4}). Theorem~\ref{thm:pointwise} then gives $\det\FF_N[I,I]\neq 0$.
+(1) For $|I|=5$ with $|I\bmod m|\le 4$, the top fiber $T_0 = I\bmod m\subset\ZZ/m\ZZ$ satisfies $1\le |T_0|\le 4$. By Theorem~\ref{thm:4x4-full} and Corollary~\ref{cor:pmax}, $\Delta_m(T_0)\neq 0$ and $p\nmid c_m(\Delta_m(T_0))$ whenever $p$ is the largest prime factor of $N=mp$ (or $p\ge 17$, or $p\nmid C_4(m)$, with $C_4$ as defined in Section~\ref{sec:4x4}). Theorem~\ref{thm:pointwise} then gives $\det\FF_N[I,I]\neq 0$.
 
 (2) Since $m$ is odd, each antipodal pair $\{a,a+m\}$ contains one even and one odd residue. Let $\varepsilon\in\{0,1\}$ denote the common parity of $B$ (if $B=\emptyset$, fix an arbitrary common parity $\varepsilon\in\{0,1\}$), and choose each representative $a\in A$ to have parity $\varepsilon$, so every $u\in A\cup B$ has parity $\varepsilon$ while every $a+m\in A+m$ has parity $1-\varepsilon$. Order the rows and columns of $\FF_{2m}[S,S]$ as $(A\cup B \mid A+m)$. Since $\zeta_{2m}^{mv} = (-1)^v$ for all $v\in\ZZ$, we have for each $a,a'\in A$ and $u\in A\cup B$:
 \begin{align*}
@@ -429,14 +443,19 @@ For each $a\in A$, replace row $a+m$ by $(\text{row } a+m) - (-1)^\varepsilon(\t
 \]
 Hence the lower-right $(A+m)\times(A+m)$ block becomes $-2\,\FF_{2m}[A,A]$, and this block upper-triangular form yields the exact signed identity \eqref{eq:antipodal-block}. Whenever $r+s\le 4$, both $|A\cup B|=r+s\le 4$ and $|A|=r\le 4$, so both factors on the right-hand side of \eqref{eq:antipodal-block} are nonzero by Theorem~\ref{thm:4x4-full}.
 
-(3) The asymptotic threshold $p\ge 59$ follows immediately from Theorem~\ref{thm:pointwise} ($K=5$) and Theorem~\ref{thm:mobius}(3) ($5^{5/2} \approx 55.90 < 59$). To lift $\mathcal{P}_{\le 5}(m)$ to $\mathcal{P}_{\le 5}(mp)$ for \emph{every} prime $p\nmid m$ via Theorem~\ref{thm:pointwise} ($K=5$), we must verify that $p$ divides none of $c_3(T_0)$, $c_4(T_0)$, or $c_5(T_0)$ across all subsets $T_0\subset\ZZ/m\ZZ$ of sizes $3, 4, 5$. For the $25$ explicit square-free base moduli $m$ ($5$ prime and $20$ composite), expanding the symbolic $5\times 5$ DFT minor (after subtracting row $0$ and column $0$) yields $73$ distinct monomials in $\zeta_m^{x_i x_j}$ with $L^1$ coefficient sum $120$. Evaluating \eqref{eq:mobius-coord} across all canonical $3$- and $4$-subsets (\texttt{audit\_\allowbreak{}all.py}, covering all $25$ moduli including $m\in\{55,66,70,77,105,110\}$) and all canonical $5$-subsets (\texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}, Table~\ref{tab:5x5-contents}) certifies that every $5\times 5$ minor is nonzero over $\ZZ[\zeta_m]$ ($\mathcal{P}_{\le 5}(m)$ holds), that no prime $p\nmid m$ ever divides $c_3(T_0)$ on any of the $25$ moduli, and that no prime $p\nmid m$ divides $c_4(T_0)$ or $c_5(T_0)$ except $p=3$ when $10\mid m$ ($m\in\{10,70,110\}$). For those three exceptional cases $3m\in\{30,210,330\}$, we factor $3m = (3m/5)\cdot 5$ with $m' = 3m/5 \in \{6,42,66\}$ and prime multiplier $p'=5$ (explicitly $30 = 6\cdot 5$, $210 = 42\cdot 5$, and $330 = 66\cdot 5$); since $5\nmid m'$ and none of $c_3, c_4, c_5$ on $m'\in\{6,42,66\}$ is divisible by $5$, $\mathcal{P}_{\le 5}(3m)$ holds in all three cases as well.
+(3) The threshold $p\ge 59$ follows immediately from Theorem~\ref{thm:pointwise} ($K=5$) and Theorem~\ref{thm:mobius}(3) ($5^{5/2} \approx 55.90 < 59$). To lift $\mathcal{P}_{\le 5}(m)$ to $\mathcal{P}_{\le 5}(mp)$ for \emph{every} prime $p\nmid m$ via Theorem~\ref{thm:pointwise} ($K=5$), we must verify that $p$ divides none of $c_3(T_0)$, $c_4(T_0)$, or $c_5(T_0)$ across all subsets $T_0\subset\ZZ/m\ZZ$ of sizes $3, 4, 5$. For the $25$ explicit square-free base moduli $m$ ($5$ prime and $20$ composite), expanding the symbolic $5\times 5$ DFT minor (after subtracting row $0$ and column $0$) yields $73$ distinct monomials in $\zeta_m^{x_i x_j}$ with $L^1$ coefficient sum $120$. Evaluating \eqref{eq:mobius-coord} across all canonical $3$- and $4$-subsets (\texttt{audit\_\allowbreak{}all.py}, covering all $25$ moduli including $m\in\{55,66,70,77,105,110\}$) and all canonical $5$-subsets (\texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}, Table~\ref{tab:5x5-contents}) certifies that every $5\times 5$ minor is nonzero over $\ZZ[\zeta_m]$ ($\mathcal{P}_{\le 5}(m)$ holds), that no prime $p\nmid m$ ever divides $c_3(T_0)$ on any of the $25$ moduli, and that no prime $p\nmid m$ divides $c_4(T_0)$ or $c_5(T_0)$ except $p=3$ when $10\mid m$ ($m\in\{10,70,110\}$). For those three exceptional cases $3m\in\{30,210,330\}$, we factor $3m = (3m/5)\cdot 5$ with $m' = 3m/5 \in \{6,42,66\}$ and prime multiplier $p'=5$ (explicitly $30 = 6\cdot 5$, $210 = 42\cdot 5$, and $330 = 66\cdot 5$); since $5\nmid m'$ and none of $c_3, c_4, c_5$ on $m'\in\{6,42,66\}$ is divisible by $5$, $\mathcal{P}_{\le 5}(3m)$ holds in all three cases as well.
 \end{proof}
+
+\begin{remark}
+For $|T_0|=5$ the Hadamard bound only gives $p\le 53$, so the base $m$ ranges over divisors of $\prod_{q<53}q = 614{,}889{,}782{,}588{,}491{,}410\approx 6.1\cdot 10^{17}$, which is beyond exhaustive enumeration; this is why the $5\times 5$ case is obtained here only for fiber-colliding sets, for $p\ge 59$, and for the $25$ explicit moduli.
+\end{remark}
 
 \begin{table}[ht]
 \centering
 \caption{Exact normal-basis content verification for $5\times 5$ principal minors across $25$ square-free base moduli $m$ (\texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}, complemented by $c_3, c_4$ checks in \texttt{audit\_\allowbreak{}all.py}). Every $5\times 5$ minor has $c_5(T_0)>0$ (proving $\mathcal{P}_{\le 5}(m)$ directly in $\ZZ[\zeta_m]$), and no prime $p\nmid m$ (outside $p=3$ for $10\mid m$, covered by $3m=(3m/5)\cdot 5$ with $m'\in\{6,42,66\}$) divides $c_3, c_4,$ or $c_5$, proving $\mathcal{P}_{\le 5}(mp)$ for all primes $p\nmid m$.}
 \label{tab:5x5-contents}
 \small
+\setlength\tabcolsep{4pt}
 \begin{tabular}{@{}rrrrc|rrrrc@{}}
 \toprule
 $m$ & Canonical $5$-sets & $\max c_5$ & Primes $p\nmid m$ & Time & $m$ & Canonical $5$-sets & $\max c_5$ & Primes $p\nmid m$ & Time \\
@@ -459,23 +478,23 @@ $30$ & $4{,}712$ & $36$ & $\emptyset$ & $0.01\text{s}$ & & & & & \\
 \end{table}
 
 %======================================================================
-\section{Three-Prime Orders by Exhaustive Search, $\mathcal{P}_{\le 14}(165)$, and First-Order Lifting Obstructions at $N=105$ and $N=210$}
+\section{Three-Prime Orders by Exhaustive Search, \texorpdfstring{$\mathcal{P}_{\le 14}(165)$}{P(<=14)(165)}, and First-Order Lifting Obstructions at \texorpdfstring{$N=105$ and $N=210$}{N=105 and N=210}}
 \label{sec:3prime}
 %======================================================================
 
-Finally, we investigate full-matrix first-order lifting for the $3$-prime and $4$-prime square-free orders $N\in\{105, 165, 210, 231, 273, 357, 399, 483, 609, 651, 777, 861, 903\}$. The positive results below are applications of the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025}, used at a single prime ideal (Lemma~\ref{lem:lift}; cf.\ \cite[Lemma~4.1]{WangZhang2026}): if every principal minor of $\FF_m(\omega_\pp)$ is nonzero for one prime ideal $\pp\mid p$, then \eqref{eq:clmp-mod} shows $\alpha\not\equiv 0\pmod\PP$ for every $I$, so $\mathcal{P}(mp)$ holds. The hypothesis is verified by exhaustive search over finite fields; no new lifting principle is involved.
+We apply the lifting criterion to the square-free orders $N\in\{105, 165, 210, 357, 483, 777\}$ (five with three prime factors, and $N=210$ with four). By \emph{first-order lifting} from $N=mp$ we mean deducing $\mathcal{P}(mp)$ (or $\mathcal{P}_{\le K}(mp)$) from the leading term \eqref{eq:clmp-mod} alone, i.e.\ from principal nonsingularity of $\FF_m(\omega_\pp)$ at one prime ideal $\pp\mid p$; an \emph{obstruction} is a singular principal minor of $\FF_m(\omega_\pp)$ for every $\pp\mid p$. The positive results below are applications of the lifting theorem of Caragea--Lee--Malikiosis--Pfander \cite[Thm.~1.4]{CLMP2025}, used at a single prime ideal (Lemma~\ref{lem:lift}; cf.\ \cite[Lemma~4.1]{WangZhang2026}): if every principal minor of $\FF_m(\omega_\pp)$ is nonzero for one prime ideal $\pp\mid p$, then \eqref{eq:clmp-mod} shows $\alpha\not\equiv 0\pmod\PP$ for every $I$, so $\mathcal{P}(mp)$ holds. The hypothesis is verified by exhaustive search over finite fields; no new lifting principle is involved.
 
 \begin{theorem}[$\mathcal{P}(N)$ for $N=357, 483, 777$; $\mathcal{P}_{\le 14}(165)$; obstructions for $N=105, 210$]
 \label{thm:3prime-orders}
 \leavevmode
 \begin{enumerate}
-    \item \emph{(Full principal nonsingularity of $N\in\{357, 483, 777\}$ via $\FF_{21}$ over $\Fp_{p^d}$):} Across all $49{,}938$ pure-translation orbits of $\ZZ/21\ZZ$ (covering all $\sum_{k=2}^{10}\binom{21}{k} = 1{,}048{,}554$ subsets of sizes $2\le k\le 10$ for both $\omega$ and $\omega^{-1}$, with zero scaling shortcuts; certified by \texttt{prove\_\allowbreak{}21p\_\allowbreak{}deg6.cpp} and \texttt{prove\_\allowbreak{}21p\_\allowbreak{}orders.cpp}):
+    \item \emph{(Full principal nonsingularity of $N\in\{357, 483, 777\}$ via $\FF_{21}$ over $\Fp_{p^d}$):} Across all $49{,}938$ pure-translation orbits of $\ZZ/21\ZZ$ (covering all $\sum_{k=2}^{10}\binom{21}{k} = 1{,}048{,}554$ subsets of sizes $2\le k\le 10$ for both $\omega$ and $\omega^{-1}$, without any reduction by scaling symmetry; certified by \texttt{prove\_\allowbreak{}21p\_\allowbreak{}deg6.cpp} and \texttt{prove\_\allowbreak{}21p\_\allowbreak{}orders.cpp}; here and below $z_0$ and $z_1$ denote the numbers of singular orbits of $\FF_m(\omega)$ and of $\FF_m(\omega^{-1})$, respectively):
     \begin{itemize}
         \item For $p=17$ ($N=357=3\cdot 7\cdot 17$), $\FF_{21}$ over $\Fp_{17}[x]/(x^6+7x^5+12x^4+4x^3+12x^2+7x+1)$ has $z_0=z_1=0$ singular orbits, proving $\mathcal{P}(357)$.
         \item For $p=23$ ($N=483=3\cdot 7\cdot 23$), $\FF_{21}$ over $\Fp_{23}[x]/(x^6+9x^5+22x^4+22x^2+13x+1)$ has $z_0=z_1=0$ singular orbits, proving $\mathcal{P}(483)$.
-        \item For $p=37$ ($N=777=3\cdot 7\cdot 37$), $\Phi_{21}(x)\bmod 37$ factors into four irreducible cubics forming $s(21,37)=2$ symmetry-inequivalent prime-ideal classes: while $x^3+12x^2+6x+36$ has $24$ singular translation orbits, the Galois-splitting class $x^3+14x^2+21x+36\in\Fp_{37}[x]$ has $z_0=z_1=0$ singular orbits, proving $\mathcal{P}(777)$.
+        \item For $p=37$ ($N=777=3\cdot 7\cdot 37$), $\Phi_{21}(x)\bmod 37$ factors into four irreducible cubics forming $s(21,37)=2$ symmetry-inequivalent prime-ideal classes: while $x^3+12x^2+6x+36$ has $24$ singular translation orbits, the other class, $x^3+14x^2+21x+36\in\Fp_{37}[x]$, has $z_0=z_1=0$ singular orbits, proving $\mathcal{P}(777)$.
     \end{itemize}
-    \item \emph{(Bounded rank: $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$ via $\FF_{33}/\Fp_{5^{10}}$):} Over $\Fp_5$, $\Phi_{33}(x)$ factors into two reciprocal degree-$10$ irreducibles ($s(33,5)=1$), with Factor~$0$ given by $f(x) = x^{10}+x^9+2x^8+x^7+4x^6+x^5+3x^4+4x^3+3x+1$. Every unit $u\in(\ZZ/33\ZZ)^\times$ satisfies $u^2\in\langle 5\rangle\bmod 33$, granting full $\AGL(1,33)$ symmetry of order $660$. An exhaustive $O(1)$-lookup-table audit over $\Fp_{5^{10}}$ ($Q=9{,}765{,}625$, \texttt{prove\_\allowbreak{}165\_\allowbreak{}exact.cpp}, about $20$\,s) across all $6{,}522{,}552$ canonical $\AGL(1,33)$ orbits (exact orbit-sum audit $\sum|\mathcal{O}| = 4{,}294{,}967{,}262 = \sum_{k=2}^{16}\binom{33}{k}$) proves that $\FF_{33}(\omega_0)$ has \textbf{zero} singular principal minors of any order $1\le k\le 14$ and $21\le k\le 33$ (and only $7$ singular orbits in total: $z_0=3$ at $k\in\{15,16\}$ and $z_1=4$ at $k\in\{13,14,15,16\}$). Since every fiber level of a set $I$ with $|I|\le 14$ has at most $14$ elements, Lemma~\ref{lem:lift} at $\pp_0\mid 5$ gives $\mathcal{P}_{\le 14}(165)$, and Jacobi complementarity gives $\mathcal{P}_{\ge 151}(165)$.
+    \item \emph{(Bounded rank: $\mathcal{P}_{\le 14}(165)$ and $\mathcal{P}_{\ge 151}(165)$ via $\FF_{33}/\Fp_{5^{10}}$):} Over $\Fp_5$, $\Phi_{33}(x)$ factors into two reciprocal degree-$10$ irreducibles ($s(33,5)=1$), with Factor~$0$ given by $f(x) = x^{10}+x^9+2x^8+x^7+4x^6+x^5+3x^4+4x^3+3x+1$. Every unit $u\in(\ZZ/33\ZZ)^\times$ satisfies $u^2\in\langle 5\rangle\bmod 33$, granting full $\AGL(1,33)$ symmetry of order $660$. An exhaustive computation over $\Fp_{5^{10}}$ (field multiplication by table lookup; $Q=9{,}765{,}625$, \texttt{prove\_\allowbreak{}165\_\allowbreak{}exact.cpp}, about $20$\,s) across all $6{,}522{,}552$ canonical $\AGL(1,33)$ orbits (exact orbit-sum audit $\sum|\mathcal{O}| = 4{,}294{,}967{,}262 = \sum_{k=2}^{16}\binom{33}{k}$) proves that $\FF_{33}(\omega_0)$ has no singular principal minors of any order $1\le k\le 14$ and $21\le k\le 33$ (and only $7$ singular orbits in total: $z_0=3$ at $k\in\{15,16\}$ and $z_1=4$ at $k\in\{13,14,15,16\}$, where $\omega_0^{-1}$ is a root of the reciprocal Factor~$1$). The orders $21\le k\le 33$ come by Jacobi complementarity from the orders $\le 12$ for Factor~$1$, since the two factors are reciprocal. Since every fiber level of a set $I$ with $|I|\le 14$ has at most $14$ elements, Lemma~\ref{lem:lift} at $\pp_0\mid 5$ gives $\mathcal{P}_{\le 14}(165)$, and Jacobi complementarity gives $\mathcal{P}_{\ge 151}(165)$.
     \item \emph{($3$-direction first-order lifting obstruction at $N=105=3\cdot 5\cdot 7$):} Every possible first-order prime-ideal lifting decomposition $N = m\cdot p$ of $N=105$ fails:
     \begin{itemize}
         \item $m=15, p=7$ ($\FF_{15}/\Fp_{7^4}$, $s(15,7)=1$): passes all $k\le 5$ (zero singular $5\times 5$ principal minors on both irreducible factors of $\Phi_{15}(x)\bmod 7$), but fails at minimal order $k=6$ with explicit singular witness $S = \{0,1,3,9,11,12\}\subset\ZZ/15\ZZ$;
@@ -487,7 +506,7 @@ Finally, we investigate full-matrix first-order lifting for the $3$-prime and $4
         \item $m=30, p=7$ ($\FF_{30}/\Fp_{7^4}$, $s(30,7)=1$): fails at $k=15$;
         \item $m=42, p=5$ ($\FF_{42}/\Fp_{5^6}$, $s(42,5)=2$): Factor~$0$ ($x^6+2x^4+3x^3+2x^2+1$) fails at $k=6$ with witness $S=\{0,6,22,28,30,40\}\subset\ZZ/42\ZZ$ (\texttt{mask = 1100857999425}), and Factor~$1$ ($x^6+x^5+3x^4+4x^3+3x^2+x+1$) fails at $k=14$;
         \item $m=70, p=3$ ($\FF_{70}/\Fp_{3^{12}}$, $s(70,3)=1$): fails at $k=4$ on the sub-divisor witness $7\cdot\{0,1,3,4\} = \{0,7,21,28\}\subset\ZZ/70\ZZ$ (inherited from $\FF_{10}\bmod 3$);
-        \item $m=105, p=2$ ($\FF_{105}/\Fp_{2^{12}}$, $4$ prime ideals): since $15^2 = 225 \equiv 1\pmod 7$, restricting $\FF_{105}(\omega)$ to $15\cdot (\ZZ/7\ZZ)\subset\ZZ/105\ZZ$ yields $\FF_7(\omega^{15^2})\bmod 2$, which fails across all four prime ideals above $2$ on either the $3\times 3$ sub-divisor witness $15\cdot\{0,1,3\} = \{0,15,45\}$ or its complementary $4\times 4$ witness $15\cdot\{0,1,2,4\} = \{0,15,30,60\}$.
+        \item $m=105, p=2$ ($\FF_{105}/\Fp_{2^{12}}$, $4$ prime ideals): since $15^2 = 225 \equiv 1\pmod 7$, restricting $\FF_{105}(\omega)$ to $15\cdot (\ZZ/7\ZZ)\subset\ZZ/105\ZZ$ yields $\FF_7(\omega^{15^2})\bmod 2$, which fails across all four prime ideals above $2$ on either the $3\times 3$ sub-divisor witness $15\cdot\{0,1,3\} = \{0,15,45\}$ or the $4\times 4$ witness $15\cdot\{0,1,2,4\} = \{0,15,30,60\}$ ($\{0,1,2,4\}$ is complementary to $\{0,1,3\}$ in $\ZZ/7\ZZ$ up to $x\mapsto -x-1$).
     \end{itemize}
 \end{enumerate}
 \end{theorem}
@@ -504,7 +523,7 @@ All computations use exact integer or finite-field arithmetic (no floating point
     \item \texttt{verify\_\allowbreak{}mobius\_\allowbreak{}coord\_\allowbreak{}vs\_\allowbreak{}flint.py}: cross-checks the closed-form M\"obius coordinate content $c_m(\Delta_m(T_0))$ against exact FLINT polynomial division $\det\FF_m(x)[T_0,T_0]\bmod\Phi_m(x)$ on a sample of minors for $m\in\{6,10,14,15,21,30,35,42,70,105,210\}$.
     \item \texttt{prove\_\allowbreak{}5x5\_\allowbreak{}contents.cpp}: normal-basis content computation for $5\times 5$ principal minors across the $25$ square-free base moduli of Table~\ref{tab:5x5-contents}, checked against that table.
     \item \texttt{prove\_\allowbreak{}21p\_\allowbreak{}deg6.cpp}, \texttt{prove\_\allowbreak{}21p\_\allowbreak{}orders.cpp}, and \texttt{prove\_\allowbreak{}165\_\allowbreak{}exact.cpp}: exhaustive finite-field searches for Theorem~\ref{thm:3prime-orders}(1)--(2), with checks of the multiplicative order of $\omega$, of field completeness, and of the orbit-sum identities.
-    \item \texttt{audit\_\allowbreak{}all.py}: independent Python/FLINT audit of the normal-basis M\"obius reconstruction, the primorial tables for $M_5=6, M_7=30, M_{11}=210$, $c_3(m)$ and $c_4(m)$ for the $25$ base moduli of Theorem~\ref{thm:5x5-suite}(3), the antipodal block factorizations, the $\Phi_{21}$ factors for $N\in\{357,483,777\}$, and every obstruction witness at $N\in\{105,165,210\}$.
+    \item \texttt{audit\_\allowbreak{}all.py}: Python/FLINT computation of $c_3$ and $c_4$ for the $25$ base moduli of Theorem~\ref{thm:5x5-suite}(3), which is part of the certificate for that statement (not an independent check); in addition, an independent audit of the normal-basis M\"obius reconstruction, the primorial tables for $M_5=6, M_7=30, M_{11}=210$, the antipodal block factorizations, the $\Phi_{21}$ factors for $N\in\{357,483,777\}$, and every obstruction witness at $N\in\{105,165,210\}$.
     \item \texttt{CarageaLee4x4.lean} (Lean~4.36.0, core library only): Lean checks the following arithmetic side-conditions used in the text, as $15$ statements about natural numbers proved by \texttt{omega}/\texttt{decide}: the partition bound ($|I|\le 5 \implies |T_r|\le 2$ for $r\ge 1$) and its $4\times 4$/$5\times 5$ forms, the $5\times 5$ fiber-collision reduction, $m$ square-free and $m\mid x^2\implies m\mid x$, the identity $a^2+b^2=2ab+(b-a)^2$, $m\nmid(b-a)^2$ for $0\le a<b<m$, a coprime-factor disjointness fact behind the condition $m\mid e(e-j)$, the numerical thresholds $3^3 < 7^2$, $4^4 < 17^2$, $5^5 < 59^2$ and the list $\{2,3,5,7,11,13\}$ of primes with $p^2\le 4^4$, two antipodal size/parity facts, and the orbit-sum identity for $m=33$. None of these statements concerns DFT minors or cyclotomic fields; the algebraic number theory is proved in Sections~\ref{sec:pointwise}--\ref{sec:4x4}. A script (\texttt{tools/audit\_\allowbreak{}lean\_\allowbreak{}axioms.py}) prints the axioms of every theorem in both Lean files; only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, and there is no \texttt{sorry} or \texttt{native\_\allowbreak{}decide}.
 \end{itemize}
 
@@ -516,17 +535,22 @@ The author used large language models for literature search, for exploring candi
 \bibitem{CarageaLee2024}
 A.~Caragea and D.~G.~Lee,
 \emph{On the principal minors of Fourier matrices},
-arXiv:2409.09793 (2024).
+arXiv:2409.09793v4 [math.FA] (2024; revised 2025).
 
 \bibitem{CLMP2025}
 A.~Caragea, D.~G.~Lee, R.~D.~Malikiosis, and G.~E.~Pfander,
 \emph{Principal minors of Fourier matrices of square-free order},
-arXiv:2505.24326v3 (2025).
+arXiv:2505.24326v3 [math.FA] (2025).
+
+\bibitem{CMN2025}
+C.~Cabrelli, U.~Molter, and F.~Negreira,
+\emph{Weaving Riesz bases},
+J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), no.~1, Paper No.~4, \doi{10.1007/s00041-024-10134-7}.
 
 \bibitem{GZW2026}
 J.~Gu, L.~Zhou, and Y.~Wang,
 \emph{Principal nonsingularity of the Fourier matrices of orders $70$ and $143$},
-arXiv:2608.17746 (2026).
+arXiv:2608.17746v1 [math.NT] (2026).
 
 \bibitem{Tao2005}
 T.~Tao,
@@ -541,7 +565,7 @@ companion note (2026), included in the directory \texttt{companion/} of the repo
 \bibitem{WangZhang2026}
 Y.~Wang and X.~Zhang,
 \emph{Prime multipliers of order ten: norm spectra, local charts, and selective lifting},
-arXiv:2608.22119v1 (2026).
+arXiv:2608.22119v1 [math.NT] (2026).
 
 \end{thebibliography}
 
