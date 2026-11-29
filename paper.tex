@@ -508,6 +508,9 @@ All computations use exact integer or finite-field arithmetic (no floating point
     \item \texttt{CarageaLee4x4.lean} (Lean~4.36.0, core library only): Lean checks the following arithmetic side-conditions used in the text, as $15$ statements about natural numbers proved by \texttt{omega}/\texttt{decide}: the partition bound ($|I|\le 5 \implies |T_r|\le 2$ for $r\ge 1$) and its $4\times 4$/$5\times 5$ forms, the $5\times 5$ fiber-collision reduction, $m$ square-free and $m\mid x^2\implies m\mid x$, the identity $a^2+b^2=2ab+(b-a)^2$, $m\nmid(b-a)^2$ for $0\le a<b<m$, a coprime-factor disjointness fact behind the condition $m\mid e(e-j)$, the numerical thresholds $3^3 < 7^2$, $4^4 < 17^2$, $5^5 < 59^2$ and the list $\{2,3,5,7,11,13\}$ of primes with $p^2\le 4^4$, two antipodal size/parity facts, and the orbit-sum identity for $m=33$. None of these statements concerns DFT minors or cyclotomic fields; the algebraic number theory is proved in Sections~\ref{sec:pointwise}--\ref{sec:4x4}. A script (\texttt{tools/audit\_\allowbreak{}lean\_\allowbreak{}axioms.py}) prints the axioms of every theorem in both Lean files; only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, and there is no \texttt{sorry} or \texttt{native\_\allowbreak{}decide}.
 \end{itemize}
 
+\section*{Use of AI tools}
+The author used large language models for literature search, for exploring candidate constructions, for writing parts of the verification code, and for drafting parts of the text. The author checked all proofs, computations and citations, and takes full responsibility for the content.
+
 \begin{thebibliography}{9}
 
 \bibitem{CarageaLee2024}
