@@ -1,0 +1,91 @@
+name: Verify certificates (C++20, Python/FLINT, Lean 4.36.0)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cpp-certifiers:
+    name: Build and run all C++20 certifiers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (with -DNDEBUG; certificate checks do not use assert)
+        run: |
+          set -euo pipefail
+          for f in prove_4x4_all_sqfree prove_5x5_contents prove_21p_deg6 prove_21p_orders prove_165_exact; do
+            g++ -O3 -std=c++20 -fopenmp -Wall -Wextra -DNDEBUG "$f.cpp" -o "$f"
+          done
+      - name: prove_4x4_all_sqfree (Theorem 4.2, Table 1)
+        run: ./prove_4x4_all_sqfree
+      - name: prove_5x5_contents (Theorem 5.1(3), Table 2)
+        run: ./prove_5x5_contents
+      - name: prove_21p_deg6 (P(357), P(483), P(777))
+        run: ./prove_21p_deg6
+      - name: prove_21p_orders (P(777) and other F_21 factors)
+        run: ./prove_21p_orders
+      - name: prove_165_exact (P_{<=14}(165))
+        run: ./prove_165_exact
+
+  companion-programs:
+    name: Companion note programs (fast subset)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: companion/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: pip install -r ../../requirements.txt
+      - name: companion_audit.py
+        run: python -B -W error companion_audit.py
+      - name: Build (with -DNDEBUG; certificate checks do not use assert)
+        run: |
+          set -euo pipefail
+          for f in prove_4prime_exact prove_poly_orders prove_110_f22; do
+            g++ -O2 -std=c++20 -fopenmp -Wall -Wextra -DNDEBUG "$f.cpp" -o "$f"
+          done
+      - name: prove_4prime_exact (P(3,000,002,430), Theorem 6.1(1))
+        run: ./prove_4prime_exact
+      - name: prove_poly_orders (P(253), P(286), P(323), P(391), P(437), Theorem 6.1(3))
+        run: ./prove_poly_orders
+      - name: prove_110_f22 (reverse lift for N = 110 fails, Theorem 5.1(3))
+        run: ./prove_110_f22
+
+  python-audits:
+    name: Python / FLINT audits and spectra cross-check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: audit_all.py
+        run: python -B -W error audit_all.py
+      - name: verify_mobius_coord_vs_flint.py
+        run: python -B -W error verify_mobius_coord_vs_flint.py
+      - name: crosscheck_content_spectra.py (independent cross-check)
+        run: python -B -W error crosscheck_content_spectra.py
+
+  lean:
+    name: Lean 4.36.0 type-check and axiom audit of every theorem
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan v4.4.0 and the pinned toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.4.0/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check toolchain version
+        run: lean --version | grep -F "version 4.36.0"
+      - name: Type-check and audit axioms of all theorems
+        run: python3 tools/audit_lean_axioms.py CarageaLee4x4.lean companion/CarageaLeeNonSidon.lean

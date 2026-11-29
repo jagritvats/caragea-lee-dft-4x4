@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these verification programs or cite these results, please cite the article below (preferred-citation)."
+title: "The 4x4 Case of the Caragea-Lee Conjecture: Flag-Dependent Lifting and Normal-Basis Cyclotomic Contents"
+version: "1.1.0"
+date-released: "2026-11-29"
+license: MIT
+authors:
+  - family-names: "Vats"
+    given-names: "Jagrit"
+    email: "jagritvats6@gmail.com"
+    affiliation: "Independent Researcher, Bengaluru, India"
+    orcid: "https://orcid.org/0009-0007-6256-031X"
+keywords:
+  - Discrete Fourier transform
+  - principal minors
+  - Caragea-Lee conjecture
+  - Chebotarev theorem
+  - cyclotomic fields
+  - normal integral basis
+  - prime-ideal lifting
+  - Sidon sets
+repository-code: "https://github.com/jagritvats/caragea-lee-dft-4x4"
+url: "https://github.com/jagritvats/caragea-lee-dft-4x4"
+preferred-citation:
+  type: article
+  title: "The 4x4 Case of the Caragea-Lee Conjecture: Flag-Dependent Lifting and Normal-Basis Cyclotomic Contents"
+  authors:
+    - family-names: "Vats"
+      given-names: "Jagrit"
+      email: "jagritvats6@gmail.com"
+      affiliation: "Independent Researcher, Bengaluru, India"
+      orcid: "https://orcid.org/0009-0007-6256-031X"
+  year: 2026
+  status: preprint
+  url: "https://github.com/jagritvats/caragea-lee-dft-4x4"

@@ -1,0 +1,24 @@
+{
+  "title": "The 4x4 Case of the Caragea-Lee Conjecture: Flag-Dependent Lifting and Normal-Basis Cyclotomic Contents",
+  "upload_type": "software",
+  "description": "Manuscript and verification programs for a proof that every principal minor of order at most 4 (and, by Jacobi complementarity, of order at least N-4) of the N x N discrete Fourier matrix is nonzero for every square-free N. The proof combines the flag-dependent prime-ideal lifting of Wang and Zhang (with a self-contained proof of the lifting congruence), a partition bound on fiber levels, a normal-basis Mobius coordinate formula with a Hadamard content bound, and a finite exact computation on the divisors of 2310. Further results: 5x5 consequences, an antipodal block factorization in even orders, and P(357), P(483), P(777) and P_{<=14}(165) as applications of the Caragea-Lee-Malikiosis-Pfander lifting theorem by exhaustive finite-field search. Contents: exact C++20 certifiers with explicit (NDEBUG-proof) checks (prove_4x4_all_sqfree.cpp, prove_5x5_contents.cpp, prove_21p_deg6.cpp, prove_21p_orders.cpp, prove_165_exact.cpp); Python/FLINT audits (audit_all.py, verify_mobius_coord_vs_flint.py) and an independent cross-check of the content spectra (crosscheck_content_spectra.py); Lean 4.36.0 files checking arithmetic side-conditions (CarageaLee4x4.lean) and the polynomial identities of the companion note (companion/CarageaLeeNonSidon.lean), with an axiom audit of every theorem; the LaTeX manuscript (paper.tex) and a companion note (companion/).",
+  "creators": [
+    {
+      "name": "Vats, Jagrit",
+      "affiliation": "Independent Researcher, Bengaluru, India",
+      "orcid": "0009-0007-6256-031X"
+    }
+  ],
+  "keywords": [
+    "Discrete Fourier transform",
+    "principal minors",
+    "Caragea-Lee conjecture",
+    "cyclotomic fields",
+    "normal integral basis",
+    "prime-ideal lifting",
+    "Sidon sets"
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "version": "1.1.0"
+}
