@@ -1,7 +1,8 @@
 # The 4×4 Case of the Caragea–Lee Conjecture: Flag-Dependent Lifting and Normal-Basis Cyclotomic Contents
 
 **Author:** Jagrit Vats (Independent Researcher, Bengaluru, India · [ORCID 0009-0007-6256-031X](https://orcid.org/0009-0007-6256-031X) · [github.com/jagritvats](https://github.com/jagritvats))  
-**Repository:** [github.com/jagritvats/caragea-lee-dft-4x4](https://github.com/jagritvats/caragea-lee-dft-4x4)
+**Repository:** [github.com/jagritvats/caragea-lee-dft-4x4](https://github.com/jagritvats/caragea-lee-dft-4x4)  
+**Archive:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24661801.svg)](https://doi.org/10.5281/zenodo.24661801)
 
 This repository contains the manuscript `paper.tex` and the programs behind its computations: exact C++20 certifiers, independent Python/FLINT audits and cross-checks, and two small Lean 4.36.0 files checking arithmetic side-conditions and polynomial identities. The programs for the specific orders of Section 7 are in `code/specific_orders/`.
 

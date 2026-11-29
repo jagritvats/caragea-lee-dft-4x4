@@ -3,6 +3,14 @@ message: "If you use these verification programs or cite these results, please c
 title: "The 4x4 Case of the Caragea-Lee Conjecture: Flag-Dependent Lifting and Normal-Basis Cyclotomic Contents"
 version: "1.1.0"
 date-released: "2026-11-29"
+doi: "10.5281/zenodo.24661801"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24661801"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24661802"
+    description: "Version 1.1.0"
 license: MIT
 authors:
   - family-names: "Vats"

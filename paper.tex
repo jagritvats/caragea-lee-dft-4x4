@@ -685,7 +685,7 @@ Part~1 follows by evaluating \eqref{eq:quad-form} (checked over all of $\Fp_{11}
 \label{sec:verify}
 %======================================================================
 
-All computations use exact integer or finite-field arithmetic (no floating point). The programs are in the accompanying repository; each C++ certifier checks its certificate conditions explicitly (independently of \texttt{assert}/\texttt{NDEBUG}) and exits with a nonzero status if any check fails.
+All computations use exact integer or finite-field arithmetic (no floating point). The programs are in the accompanying repository, archived at Zenodo, \doi{10.5281/zenodo.24661801}; each C++ certifier checks its certificate conditions explicitly (independently of \texttt{assert}/\texttt{NDEBUG}) and exits with a nonzero status if any check fails.
 \begin{itemize}
     \item \texttt{prove\_\allowbreak{}4x4\_\allowbreak{}all\_\allowbreak{}sqfree.cpp}: normal-basis M\"obius content computation for Theorem~\ref{thm:4x4-full} on all four primorials $M_p\in\{6,30,210,2310\}$ ($7$, $678$, $50{,}474$, and $7{,}439{,}227$ canonical sets $\{0,a,b,c\}$), checking the spectra of Table~\ref{tab:4x4-contents}, $p\nmid c$, and that every Sidon $4$-set has content $1$.
     \item \texttt{crosscheck\_\allowbreak{}content\_\allowbreak{}spectra.py} (a cross-check, not part of the certificate): recomputes the contents of Table~\ref{tab:4x4-contents} by Leibniz expansion and exact reduction modulo $\Phi_M(x)$ (python-flint), independently of \eqref{eq:mobius-coord}.
